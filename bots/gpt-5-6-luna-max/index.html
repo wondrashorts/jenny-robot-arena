@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101317">
+  <title>GPT-5.6 Luna controller - llms-robot-arena</title>
+  <meta name="description" content="GPT-5.6 Luna: source, play style, source metrics and results over 480 deterministic duels. OpenAI · Thinking: max · Codex.">
+  <link rel="canonical" href="https://llms-robot-arena.sndesign.it/bots/gpt-5-6-luna-max/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="llms-robot-arena">
+  <meta property="og:title" content="GPT-5.6 Luna controller - llms-robot-arena">
+  <meta property="og:description" content="GPT-5.6 Luna: source, play style, source metrics and results over 480 deterministic duels. OpenAI · Thinking: max · Codex.">
+  <meta property="og:url" content="https://llms-robot-arena.sndesign.it/bots/gpt-5-6-luna-max/">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='8' fill='%23c3f66b'/%3E%3Cpath d='M10 28V12h13l6 6-6 4 7 6h-8l-6-6v6z' fill='%23101317'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../styles-LTRLGKBO.css">
+  <link rel="stylesheet" href="../../styles-LTRLGKBO.css">
+  <script type="application/ld+json">[{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"GPT-5.6 Luna robot controller","description":"Autonomous robot controller for llms-robot-arena. OpenAI · Thinking: max · Codex.","url":"https://llms-robot-arena.sndesign.it/bots/gpt-5-6-luna-max/","codeRepository":"https://github.com/nigrosimone/llms-robot-arena","programmingLanguage":"JavaScript","codeSampleType":"full solution","isPartOf":{"@type":"WebSite","name":"llms-robot-arena","url":"https://llms-robot-arena.sndesign.it/"},"creator":{"@type":"Organization","name":"OpenAI"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Arena","item":"https://llms-robot-arena.sndesign.it/"},{"@type":"ListItem","position":2,"name":"Controllers","item":"https://llms-robot-arena.sndesign.it/bots/"},{"@type":"ListItem","position":3,"name":"GPT-5.6 Luna","item":"https://llms-robot-arena.sndesign.it/bots/gpt-5-6-luna-max/"}]}]</script>
+  <script data-goatcounter="https://llms-robot-arena.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<header class="header">
+ <a class="brand" href="../../" aria-label="llms-robot-arena, home"><span class="brand-mark" aria-hidden="true">R<span>↗</span></span><span>llms-<span class="brand-second">robot-arena</span></span></a>
+ <nav aria-label="Main navigation"><a class="nav-button" data-tab="arena" href="../../">Arena</a><a class="nav-button" data-tab="lab" href="../../lab/">Bot Lab</a><a class="nav-button" data-tab="tournament" href="../../tournament/">Tournament</a><a class="nav-button" data-tab="rules" href="../../rules/">Rules</a></nav>
+ <div class="header-end"><a class="github-link" href="https://github.com/nigrosimone/llms-robot-arena" title="Source on GitHub"><svg viewBox="0 0 16 16" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><span>GitHub</span></a><span class="version">SPEC 0.2.2 </span></div>
+</header>
+<main><div class="page-heading"><div><div class="eyebrow">CONTROLLER</div><h1>GPT-5.6 Luna<span>.</span></h1></div></div><p class="tournament-note">OpenAI · thinking max · written with Codex · iterative. One file, one <code>tick</code> export, no imports.</p>
+  <section class="tournament-matches"><div class="ranking-header"><h2>Result in the published standings</h2><span class="tag">RANK 22 OF 25</span></div><div class="table-scroll"><table><thead><tr><th>Field</th><th>Value</th></tr></thead><tbody><tr><td>Bradley–Terry strength</td><td><span class="mono">33.0</span></td></tr><tr><td>95% CI</td><td><span class="mono">27.2 – 39.5</span></td></tr><tr><td>Matches</td><td><span class="mono">480</span></td></tr><tr><td>W / D / L</td><td><span class="mono">153 / 35 / 292</span></td></tr><tr><td>Score %</td><td><span class="mono">35.5%</span></td></tr><tr><td>Flip differential</td><td><span class="mono">-63</span></td></tr><tr><td>Ring-outs inflicted / taken</td><td><span class="mono">2 / 64</span></td></tr><tr><td>Mean energy</td><td><span class="mono">44.3</span></td></tr><tr><td>Mean first contact</td><td><span class="mono">8.2 s</span></td></tr><tr><td>Violations per match</td><td><span class="mono">0.00</span></td></tr><tr><td>Timeouts</td><td><span class="mono">2</span></td></tr></tbody></table></div></section>
+  <section class="tournament-matches"><div class="ranking-header"><h2>Play style</h2><span class="tag">PRESSURE</span></div><div class="table-scroll"><table><thead><tr><th>Axis</th><th>Value</th></tr></thead><tbody><tr><td>Aggression</td><td><span class="mono">45%</span></td></tr><tr><td>Pressure</td><td><span class="mono">59%</span></td></tr><tr><td>Wedge control</td><td><span class="mono">67%</span></td></tr><tr><td>Mobility</td><td><span class="mono">0.94 m/s</span></td></tr><tr><td>Edge play</td><td><span class="mono">1%</span></td></tr><tr><td>Energy burn</td><td><span class="mono">11.0/s</span></td></tr></tbody></table></div></section>
+  <section class="tournament-matches"><div class="ranking-header"><h2>Source metrics</h2><span class="tag">PARSED, NEVER EXECUTED</span></div><div class="table-scroll"><table><thead><tr><th>Field</th><th>Value</th></tr></thead><tbody><tr><td>Language</td><td><span class="mono">JavaScript</span></td></tr><tr><td>Total lines</td><td><span class="mono">306</span></td></tr><tr><td>Code lines</td><td><span class="mono">285</span></td></tr><tr><td>Comment lines</td><td><span class="mono">0</span></td></tr><tr><td>Functions</td><td><span class="mono">5</span></td></tr><tr><td>Statements</td><td><span class="mono">284</span></td></tr><tr><td>Cyclomatic complexity</td><td><span class="mono">112</span></td></tr><tr><td>Max nesting</td><td><span class="mono">6</span></td></tr><tr><td>Size</td><td><span class="mono">9.9 kB</span></td></tr><tr><td>SHA-256</td><td><span class="mono">e0117476530fa67903712cb3da605ceb2cadff2b6562aaf917933113aa636d8f</span></td></tr></tbody></table></div></section>
+  <section class="tournament-matches"><div class="ranking-header"><h2>Source</h2><span class="tag">/home/hatch/workspace/llms-robot-arena/packages/bots/gpt-5-6-luna-max.js</span></div><div class="source-view"><pre><code>const PI = Math.PI;
+const TAU = PI * 2;
+
+function clamp(v, lo, hi) {
+  return Math.max(lo, Math.min(hi, v));
+}
+
+function angleWrap(v) {
+  while (v &gt; PI) v -= TAU;
+  while (v &lt; -PI) v += TAU;
+  return v;
+}
+
+function distance(x, y) {
+  return Math.sqrt(x * x + y * y);
+}
+
+function numberOr(v, fallback) {
+  return typeof v === &#39;number&#39; &amp;&amp; Number.isFinite(v) ? v : fallback;
+}
+
+export function tick(s, memory) {
+  const me = s.self;
+  const foe = s.opponent;
+  const arena = s.arena;
+  const old = memory &amp;&amp; typeof memory === &#39;object&#39; &amp;&amp; !Array.isArray(memory) ? memory : {};
+  let side = old.side === -1 ? -1 : 1;
+  let initialized = old.initialized === 1;
+  let previousEnergy = numberOr(old.previousEnergy, me.energy);
+  let lastContactTick = numberOr(old.lastContactTick, -100000);
+  let chargeTick = numberOr(old.chargeTick, -100000);
+  let threat = old.threat === 1 ? 1 : 0;
+  let knownChargerX = numberOr(old.knownChargerX, 0);
+  let knownChargerY = numberOr(old.knownChargerY, 0);
+  let knownChargerAge = numberOr(old.knownChargerAge, 100000);
+  let knownHazardX = numberOr(old.knownHazardX, 0);
+  let knownHazardY = numberOr(old.knownHazardY, 0);
+  let knownHazardRadius = numberOr(old.knownHazardRadius, 0);
+  let knownHazardWeight = numberOr(old.knownHazardWeight, 0);
+  let knownHazardAge = numberOr(old.knownHazardAge, 100000);
+
+  const meCos = Math.cos(me.heading);
+  const meSin = Math.sin(me.heading);
+  const foeCos = Math.cos(foe.heading);
+  const foeSin = Math.sin(foe.heading);
+  const foeLeftX = -foeSin;
+  const foeLeftY = foeCos;
+
+  if (!initialized) {
+    const rx = me.x - foe.x;
+    const ry = me.y - foe.y;
+    const cross = rx * foeSin - ry * foeCos;
+    side = Math.abs(cross) &gt; 0.05 ? (cross &gt; 0 ? 1 : -1) : (me.x + me.y &gt;= foe.x + foe.y ? 1 : -1);
+    initialized = true;
+  }
+
+  if (s.lastContact &amp;&amp; s.lastContact.tick &gt; lastContactTick) {
+    lastContactTick = s.lastContact.tick;
+    if (s.lastContact.opponentWedge) {
+      side = -side;
+      threat = 1;
+    } else if (s.lastContact.selfWedge) {
+      threat = 0;
+    }
+  }
+  if (me.energy &gt; previousEnergy + 4) chargeTick = s.tick;
+  previousEnergy = me.energy;
+  const recentThreat = threat === 1 &amp;&amp; s.tick - lastContactTick &lt; 36;
+  if (!recentThreat &amp;&amp; s.tick - lastContactTick &gt; 60) threat = 0;
+
+  let chargerX = 0;
+  let chargerY = 0;
+  let chargerDistance = Infinity;
+  let hazardX = 0;
+  let hazardY = 0;
+  const cells = arena.cells;
+  if (cells.length &gt; 0) {
+      const cell = cells[s.tick % cells.length];
+      if (cell.type === &#39;recharge&#39; &amp;&amp; cell.state === &#39;ready&#39; &amp;&amp; (cell.collapseIn === null || cell.collapseIn &gt;= 2.5)) {
+        const cx = cell.x - me.x;
+        const cy = cell.y - me.y;
+        const cd = distance(cx, cy);
+      if (cd &lt; chargerDistance) {
+        chargerDistance = cd;
+        chargerX = cell.x;
+        chargerY = cell.y;
+      }
+      knownChargerX = cell.x;
+      knownChargerY = cell.y;
+      knownChargerAge = 0;
+      }
+      let radius = 0;
+      let weight = 0;
+      if (cell.type === &#39;hole&#39; || cell.state === &#39;hole&#39;) {
+        radius = 1.25;
+        weight = 8;
+      } else if (cell.type === &#39;collapse&#39; || cell.state === &#39;warning&#39; || (cell.collapseIn !== null &amp;&amp; cell.collapseIn &lt; 3.5)) {
+        radius = 1.5;
+        weight = 5;
+      } else if (cell.type === &#39;flame&#39; &amp;&amp; cell.state === &#39;flaming&#39;) {
+        radius = 1.4;
+        weight = 5;
+      }
+      if (radius &gt; 0 &amp;&amp; cell.state !== &#39;inactive&#39;) {
+        knownHazardX = cell.x;
+        knownHazardY = cell.y;
+        knownHazardRadius = radius;
+        knownHazardWeight = weight;
+        knownHazardAge = 0;
+      }
+  }
+  knownHazardAge += 1;
+  if (knownHazardAge &lt; 60 &amp;&amp; knownHazardRadius &gt; 0) {
+    let hx = me.x - knownHazardX;
+    let hy = me.y - knownHazardY;
+    const hd = distance(hx, hy);
+    if (hd &lt; knownHazardRadius) {
+      if (hd &lt; 1e-8) {
+        hx = -meCos;
+        hy = -meSin;
+      }
+      const hn = distance(hx, hy);
+      const amount = knownHazardWeight * (knownHazardRadius - hd) / knownHazardRadius;
+      hazardX += hx / hn * amount;
+      hazardY += hy / hn * amount;
+    }
+  }
+  knownChargerAge += 1;
+  if (chargerDistance === Infinity &amp;&amp; knownChargerAge &lt; 600) {
+    chargerX = knownChargerX;
+    chargerY = knownChargerY;
+    chargerDistance = distance(chargerX - me.x, chargerY - me.y);
+  }
+
+  const savedMemory = {
+    initialized: initialized ? 1 : 0,
+    side,
+    previousEnergy,
+    lastContactTick,
+    chargeTick,
+    threat,
+    knownChargerX,
+    knownChargerY,
+    knownChargerAge,
+    knownHazardX,
+    knownHazardY,
+    knownHazardRadius,
+    knownHazardWeight,
+    knownHazardAge,
+  };
+  if (me.status === &#39;flipped&#39; || me.energy &lt;= 0) {
+    return { actions: { thrust: 0, turn: 0 }, memory: savedMemory };
+  }
+
+  const toFoeX = foe.x - me.x;
+  const toFoeY = foe.y - me.y;
+  const foeDistance = distance(toFoeX, toFoeY);
+  const foeEdgeDistance = arena.halfExtent - Math.max(Math.abs(foe.x), Math.abs(foe.y));
+  const energyLow = me.energy &lt; 88;
+  const justCharged = s.tick - chargeTick &lt; 30;
+  const urgent = foe.status !== &#39;active&#39; || foe.flipsTaken &gt; 0 || foeEdgeDistance &lt; 2.4;
+  const charge = chargerDistance &lt; Infinity &amp;&amp; s.time &lt; 112 &amp;&amp; energyLow &amp;&amp; !justCharged &amp;&amp; !(foeDistance &lt; 2.6 &amp;&amp; urgent &amp;&amp; me.energy &gt; 32);
+
+  let mode = 0;
+  if (charge) mode = 1;
+  else if (urgent) mode = 2;
+
+  let goalX = foe.x;
+  let goalY = foe.y;
+  let attackX = toFoeX;
+  let attackY = toFoeY;
+  let outX;
+  let outY;
+  if (Math.abs(foe.x) &gt;= Math.abs(foe.y)) {
+    outX = foe.x &gt;= 0 ? 1 : -1;
+    outY = 0;
+  } else {
+    outX = 0;
+    outY = foe.y &gt;= 0 ? 1 : -1;
+  }
+  if (Math.abs(foe.x) &lt; 0.25 &amp;&amp; Math.abs(foe.y) &lt; 0.25) {
+    const rd = distance(me.x - foe.x, me.y - foe.y);
+    if (rd &gt; 1e-8) {
+      outX = (me.x - foe.x) / rd;
+      outY = (me.y - foe.y) / rd;
+    } else {
+      outX = side;
+      outY = 0;
+    }
+  }
+
+  if (mode === 1) {
+    goalX = chargerX;
+    goalY = chargerY;
+    const lx = foe.x - chargerX;
+    const ly = foe.y - chargerY;
+    const ld = distance(lx, ly);
+    const leaveX = ld &gt; 1e-8 ? lx / ld : meCos;
+    const leaveY = ld &gt; 1e-8 ? ly / ld : meSin;
+    if (distance(chargerX - me.x, chargerY - me.y) &lt; 0.85) {
+      goalX += leaveX * 1.45;
+      goalY += leaveY * 1.45;
+    }
+    attackX = goalX - me.x;
+    attackY = goalY - me.y;
+  } else if (mode === 2) {
+    goalX = foe.x - outX * 0.82 + foe.vx * 0.12;
+    goalY = foe.y - outY * 0.82 + foe.vy * 0.12;
+    attackX = outX;
+    attackY = outY;
+  } else {
+    const rx = me.x - foe.x;
+    const ry = me.y - foe.y;
+    const rd = distance(rx, ry);
+    const front = rd &gt; 1e-8 ? (rx * foeCos + ry * foeSin) / rd : -1;
+    let approachX = -foeCos;
+    let approachY = -foeSin;
+    if (front &gt; 0.18 || recentThreat) {
+      approachX = side * foeLeftX;
+      approachY = side * foeLeftY;
+    } else if (front &gt; -0.35) {
+      const mx = -foeCos * 0.55 + side * foeLeftX * 0.85;
+      const my = -foeSin * 0.55 + side * foeLeftY * 0.85;
+      const md = distance(mx, my);
+      if (md &gt; 1e-8) {
+        approachX = mx / md;
+        approachY = my / md;
+      }
+    }
+    const lead = foeDistance &gt; 3 ? 0.28 : 0.16;
+    if (foeDistance &gt; 2.5 &amp;&amp; !recentThreat) {
+      goalX = foe.x + foe.vx * lead;
+      goalY = foe.y + foe.vy * lead;
+    } else {
+      goalX = foe.x + approachX * 0.86 + foe.vx * lead;
+      goalY = foe.y + approachY * 0.86 + foe.vy * lead;
+    }
+  }
+
+  const safeEdge = arena.halfExtent - 1.8;
+  const edgeMargin = safeEdge - Math.max(Math.abs(me.x), Math.abs(me.y));
+  let edgeX = 0;
+  let edgeY = 0;
+  if (Math.abs(me.x) &gt; safeEdge - 2) {
+    const push = 2 + (Math.abs(me.x) - safeEdge + 2) * 3.5;
+    edgeX = -(me.x &gt;= 0 ? 1 : -1) * push;
+    if (me.vx * me.x &gt; 0) edgeX *= 1.5;
+  }
+  if (Math.abs(me.y) &gt; safeEdge - 2) {
+    const push = 2 + (Math.abs(me.y) - safeEdge + 2) * 3.5;
+    edgeY = -(me.y &gt;= 0 ? 1 : -1) * push;
+    if (me.vy * me.y &gt; 0) edgeY *= 1.5;
+  }
+
+  let gx = goalX - me.x;
+  let gy = goalY - me.y;
+  const gd = distance(gx, gy);
+  if (gd &gt; 1e-8) {
+    gx /= gd;
+    gy /= gd;
+  } else {
+    gx = meCos;
+    gy = meSin;
+  }
+  let navX = gx * 1.45 + hazardX * 1.35 + edgeX * 1.1;
+  let navY = gy * 1.45 + hazardY * 1.35 + edgeY * 1.1;
+  if (foeDistance &lt; 1.65 &amp;&amp; mode === 0) {
+    const fd = foeDistance &gt; 1e-8 ? foeDistance : 1;
+    navX = toFoeX / fd * 1.8 + hazardX * 1.5 + edgeX * 1.25;
+    navY = toFoeY / fd * 1.8 + hazardY * 1.5 + edgeY * 1.25;
+  } else if (foeDistance &lt; 1.65 &amp;&amp; mode === 2) {
+    navX = outX * 1.9 + hazardX * 1.4 + edgeX * 1.25;
+    navY = outY * 1.9 + hazardY * 1.4 + edgeY * 1.25;
+  }
+
+  let desiredHeading = Math.atan2(navY, navX);
+  if (foeDistance &lt; 1.45 &amp;&amp; mode === 2 &amp;&amp; edgeMargin &gt; 0.45) {
+    desiredHeading = Math.atan2(outY * 1.5 + hazardY, outX * 1.5 + hazardX);
+  } else if (foeDistance &lt; 1.25 &amp;&amp; mode === 0 &amp;&amp; edgeMargin &gt; 0.3) {
+    desiredHeading = Math.atan2(attackY * 1.7 + hazardY, attackX * 1.7 + hazardX);
+  }
+  if (edgeMargin &lt; 0.7 &amp;&amp; (edgeX !== 0 || edgeY !== 0)) {
+    desiredHeading = Math.atan2(edgeY + hazardY, edgeX + hazardX);
+  }
+
+  const headingError = angleWrap(desiredHeading - me.heading);
+  const turn = clamp(headingError * 1.9 - me.omega * 0.62, -1, 1);
+  const forwardSpeed = me.vx * meCos + me.vy * meSin;
+  const speed = distance(me.vx, me.vy);
+  let desiredSpeed = mode === 1 ? (gd &gt; 2 ? 3.7 : 2.2) : mode === 2 ? (foeDistance &gt; 2.3 ? 4.2 : 3) : (foeDistance &gt; 3.2 ? 4.3 : foeDistance &lt; 1.8 ? 2.8 : 3.7);
+  if (edgeMargin &lt; 0.35) desiredSpeed = Math.min(desiredSpeed, 1.2);
+  if (Math.abs(headingError) &gt; 1.15) desiredSpeed = Math.min(desiredSpeed, 0.8);
+  if (me.status === &#39;recovering&#39;) desiredSpeed = Math.min(desiredSpeed, 2.4);
+
+  let thrust = clamp((desiredSpeed - forwardSpeed) * 0.32, -0.85, 0.88);
+  if (Math.abs(headingError) &gt; 1.35 &amp;&amp; speed &lt; 1) thrust = 0;
+  if (edgeMargin &lt; 0.8 &amp;&amp; me.vx * edgeX + me.vy * edgeY &lt; 0) thrust = -0.9;
+  if (me.energy &lt; 38) thrust = clamp(thrust, -0.35, 0.5);
+  else if (me.energy &lt; 70) thrust = clamp(thrust, -0.55, 0.68);
+
+  return {
+    actions: { thrust: clamp(thrust, -1, 1), turn: clamp(turn, -1, 1) },
+    memory: savedMemory,
+  };
+}
+</code></pre></div></section>
+  <p class="tournament-note">Load this controller in the <a class="text-link" href="../../">arena</a>, or read the rules it plays under in the <a class="text-link" href="../../rules/">spec</a>.</p></main>
+<footer class="footer"><span><a href="https://github.com/nigrosimone/llms-robot-arena" title="View llms-robot-arena on GitHub">llms-robot-arena</a></span><nav class="footer-links" aria-label="Reference pages"><a href="../../bots/">Controllers</a></nav><span>Code makes the difference.</span><span>ENGINE 0.2.2-r2</span></footer>
+
+</body>
+</html>

@@ -1,0 +1,49 @@
+# llms-robot-arena
+
+> Two identical robots, one difference: code. A deterministic 3D arena where autonomous controllers, most of them written by an LLM, fight one against one. Every duel is reproducible from its seed and replayed frame by frame.
+
+A match lasts 120 seconds at 60 Hz on a 16 × 16 m platform that starts shrinking after 60 seconds. A controller is one JavaScript file exporting `tick(sensors, memory)` and returning thrust and turn. It runs in a QuickJS sandbox with an instruction budget and 64 KB of memory. Controllers written by different models are ranked with a regularized Bradley–Terry fit over a round robin.
+
+## Pages
+
+- [Arena](https://llms-robot-arena.sndesign.it/): the live simulator and replay viewer; needs WebGL 2
+- [Bot Lab](https://llms-robot-arena.sndesign.it/lab/): the bot contract, the sandbox limits and a minimal controller to start from
+- [Rules and engine constants](https://llms-robot-arena.sndesign.it/rules/): arena, wedge flips, energy, hazards, victory order and every published constant
+- [Published standings](https://llms-robot-arena.sndesign.it/tournament/): Bradley–Terry ranking over 6000 matches, with play style, source metrics and craft index
+- [Controllers](https://llms-robot-arena.sndesign.it/bots/): the registered controllers, their provenance and their results
+
+## Controllers
+
+- [Jenny ARV](https://llms-robot-arena.sndesign.it/bots/jenny-arv/): Meta · Muse; full source on the page
+- [Claude Opus 5.6](https://llms-robot-arena.sndesign.it/bots/opus-5-6-max/): Anthropic · Thinking: max · Claude Code; full source on the page
+- [GPT-6 Astra](https://llms-robot-arena.sndesign.it/bots/gpt-6-astra-ultra/): OpenAI · Thinking: ultra · Codex; full source on the page
+- [GPT-6.3 Astra](https://llms-robot-arena.sndesign.it/bots/gpt-6-3-astra-ultra/): OpenAI · Thinking: ultra · Codex; full source on the page
+- [Fable 5.2](https://llms-robot-arena.sndesign.it/bots/fable-5-2-max/): Anthropic · Thinking: max · Claude Code; full source on the page
+- [GPT-6.2 Astra](https://llms-robot-arena.sndesign.it/bots/gpt-6-2-astra-ultra/): OpenAI · Thinking: ultra · Codex; full source on the page
+- [Fable 5.1](https://llms-robot-arena.sndesign.it/bots/fable-5-1-max/): Anthropic · Thinking: max · Claude Code; full source on the page
+- [Claude Opus 5.1](https://llms-robot-arena.sndesign.it/bots/opus-5-1-max/): Anthropic · Thinking: max · Claude Code; full source on the page
+- [Claude Sonnet 5](https://llms-robot-arena.sndesign.it/bots/sonnet-5-max/): Anthropic · Thinking: max · Claude Code; full source on the page
+- [Baseline](https://llms-robot-arena.sndesign.it/bots/baseline/): Reference controller; full source on the page
+- [GPT-5.6 Sol](https://llms-robot-arena.sndesign.it/bots/gpt-5-6-sol-ultra/): OpenAI · Thinking: ultra · Codex; full source on the page
+- [GPT-5.6 Terra](https://llms-robot-arena.sndesign.it/bots/gpt-5-6-terra-ultra/): OpenAI · Thinking: ultra · Codex; full source on the page
+- [Claude Haiku 4.5](https://llms-robot-arena.sndesign.it/bots/haiku-4-5-max/): Anthropic · Thinking: max · Claude Code; full source on the page
+- [GPT-5.3 Codex Spark](https://llms-robot-arena.sndesign.it/bots/gpt-5-3-codex-spark-xhigh/): OpenAI · Thinking: xhigh · Codex; full source on the page
+- [GPT-5.6 Luna](https://llms-robot-arena.sndesign.it/bots/gpt-5-6-luna-max/): OpenAI · Thinking: max · Codex; full source on the page
+- [GPT-5.5](https://llms-robot-arena.sndesign.it/bots/gpt-5-5-xhigh/): OpenAI · Thinking: xhigh · Codex; full source on the page
+- [DeepSeek V4 Pro 0813](https://llms-robot-arena.sndesign.it/bots/deepseek-v4-pro-0813/): DeepSeek · OpenCode; full source on the page
+- [GLM 5.3 Flash](https://llms-robot-arena.sndesign.it/bots/glm-5-3-flash/): Z.ai · OpenCode; full source on the page
+- [Claude Opus 5.5](https://llms-robot-arena.sndesign.it/bots/opus-5-5-max/): Anthropic · Thinking: max · Claude Code; full source on the page
+- [GPT-6.2 Sol](https://llms-robot-arena.sndesign.it/bots/gpt-6-2-sol-ultra/): OpenAI · Thinking: ultra · Codex; full source on the page
+- [GPT-6.1 Terra](https://llms-robot-arena.sndesign.it/bots/gpt-6-1-terra-ultra/): OpenAI · Thinking: ultra · Codex; full source on the page
+- [GPT-6.1 Sol](https://llms-robot-arena.sndesign.it/bots/gpt-6-1-sol-ultra/): OpenAI · Thinking: ultra · Codex; full source on the page
+- [GPT-6 Sol](https://llms-robot-arena.sndesign.it/bots/gpt-6-sol-ultra/): OpenAI · Thinking: ultra · Codex; full source on the page
+- [GPT-6 Luna](https://llms-robot-arena.sndesign.it/bots/gpt-6-luna-max/): OpenAI · Thinking: max · Codex; full source on the page
+- [Claude Haiku 5.5](https://llms-robot-arena.sndesign.it/bots/haiku-5-5-max/): Anthropic · Thinking: max · Claude Code; full source on the page
+- [Claude Sonnet 5.5](https://llms-robot-arena.sndesign.it/bots/sonnet-5-5-max/): Anthropic · Thinking: max · Claude Code; full source on the page
+
+## Data and source
+
+- [standings.json](https://llms-robot-arena.sndesign.it/standings.json): the published run as raw JSON: ranking, match records, gates and environment
+- [Repository](https://github.com/nigrosimone/llms-robot-arena): engine, controllers and tournament CLI
+- [AGENTS.md](https://github.com/nigrosimone/llms-robot-arena/blob/main/AGENTS.md): the complete specification and bot contract
+- [CONTRIBUTING.md](https://github.com/nigrosimone/llms-robot-arena/blob/main/CONTRIBUTING.md): how a controller gets into the catalog

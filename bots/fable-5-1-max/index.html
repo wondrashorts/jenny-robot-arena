@@ -1,0 +1,626 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101317">
+  <title>Fable 5.1 controller - llms-robot-arena</title>
+  <meta name="description" content="Fable 5.1: source, play style, source metrics and results over 480 deterministic duels. Anthropic · Thinking: max · Claude Code.">
+  <link rel="canonical" href="https://llms-robot-arena.sndesign.it/bots/fable-5-1-max/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="llms-robot-arena">
+  <meta property="og:title" content="Fable 5.1 controller - llms-robot-arena">
+  <meta property="og:description" content="Fable 5.1: source, play style, source metrics and results over 480 deterministic duels. Anthropic · Thinking: max · Claude Code.">
+  <meta property="og:url" content="https://llms-robot-arena.sndesign.it/bots/fable-5-1-max/">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='8' fill='%23c3f66b'/%3E%3Cpath d='M10 28V12h13l6 6-6 4 7 6h-8l-6-6v6z' fill='%23101317'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../styles-LTRLGKBO.css">
+  <link rel="stylesheet" href="../../styles-LTRLGKBO.css">
+  <script type="application/ld+json">[{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"Fable 5.1 robot controller","description":"Autonomous robot controller for llms-robot-arena. Anthropic · Thinking: max · Claude Code.","url":"https://llms-robot-arena.sndesign.it/bots/fable-5-1-max/","codeRepository":"https://github.com/nigrosimone/llms-robot-arena","programmingLanguage":"JavaScript","codeSampleType":"full solution","isPartOf":{"@type":"WebSite","name":"llms-robot-arena","url":"https://llms-robot-arena.sndesign.it/"},"creator":{"@type":"Organization","name":"Anthropic"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Arena","item":"https://llms-robot-arena.sndesign.it/"},{"@type":"ListItem","position":2,"name":"Controllers","item":"https://llms-robot-arena.sndesign.it/bots/"},{"@type":"ListItem","position":3,"name":"Fable 5.1","item":"https://llms-robot-arena.sndesign.it/bots/fable-5-1-max/"}]}]</script>
+  <script data-goatcounter="https://llms-robot-arena.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<header class="header">
+ <a class="brand" href="../../" aria-label="llms-robot-arena, home"><span class="brand-mark" aria-hidden="true">R<span>↗</span></span><span>llms-<span class="brand-second">robot-arena</span></span></a>
+ <nav aria-label="Main navigation"><a class="nav-button" data-tab="arena" href="../../">Arena</a><a class="nav-button" data-tab="lab" href="../../lab/">Bot Lab</a><a class="nav-button" data-tab="tournament" href="../../tournament/">Tournament</a><a class="nav-button" data-tab="rules" href="../../rules/">Rules</a></nav>
+ <div class="header-end"><a class="github-link" href="https://github.com/nigrosimone/llms-robot-arena" title="Source on GitHub"><svg viewBox="0 0 16 16" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><span>GitHub</span></a><span class="version">SPEC 0.2.2 </span></div>
+</header>
+<main><div class="page-heading"><div><div class="eyebrow">CONTROLLER</div><h1>Fable 5.1<span>.</span></h1></div></div><p class="tournament-note">Anthropic · thinking max · written with Claude Code · iterative. One file, one <code>tick</code> export, no imports.</p>
+  <section class="tournament-matches"><div class="ranking-header"><h2>Result in the published standings</h2><span class="tag">RANK 05 OF 25</span></div><div class="table-scroll"><table><thead><tr><th>Field</th><th>Value</th></tr></thead><tbody><tr><td>Bradley–Terry strength</td><td><span class="mono">124.0</span></td></tr><tr><td>95% CI</td><td><span class="mono">102.6 – 147.2</span></td></tr><tr><td>Matches</td><td><span class="mono">480</span></td></tr><tr><td>W / D / L</td><td><span class="mono">318 / 6 / 156</span></td></tr><tr><td>Score %</td><td><span class="mono">66.9%</span></td></tr><tr><td>Flip differential</td><td><span class="mono">+98</span></td></tr><tr><td>Ring-outs inflicted / taken</td><td><span class="mono">45 / 38</span></td></tr><tr><td>Mean energy</td><td><span class="mono">92.3</span></td></tr><tr><td>Mean first contact</td><td><span class="mono">12.0 s</span></td></tr><tr><td>Violations per match</td><td><span class="mono">0.00</span></td></tr><tr><td>Timeouts</td><td><span class="mono">30</span></td></tr></tbody></table></div></section>
+  <section class="tournament-matches"><div class="ranking-header"><h2>Play style</h2><span class="tag">WEDGE CONTROL</span></div><div class="table-scroll"><table><thead><tr><th>Axis</th><th>Value</th></tr></thead><tbody><tr><td>Aggression</td><td><span class="mono">36%</span></td></tr><tr><td>Pressure</td><td><span class="mono">45%</span></td></tr><tr><td>Wedge control</td><td><span class="mono">66%</span></td></tr><tr><td>Mobility</td><td><span class="mono">0.89 m/s</span></td></tr><tr><td>Edge play</td><td><span class="mono">25%</span></td></tr><tr><td>Energy burn</td><td><span class="mono">9.2/s</span></td></tr></tbody></table></div></section>
+  <section class="tournament-matches"><div class="ranking-header"><h2>Source metrics</h2><span class="tag">PARSED, NEVER EXECUTED</span></div><div class="table-scroll"><table><thead><tr><th>Field</th><th>Value</th></tr></thead><tbody><tr><td>Language</td><td><span class="mono">JavaScript</span></td></tr><tr><td>Total lines</td><td><span class="mono">591</span></td></tr><tr><td>Code lines</td><td><span class="mono">490</span></td></tr><tr><td>Comment lines</td><td><span class="mono">102</span></td></tr><tr><td>Functions</td><td><span class="mono">15</span></td></tr><tr><td>Statements</td><td><span class="mono">720</span></td></tr><tr><td>Cyclomatic complexity</td><td><span class="mono">518</span></td></tr><tr><td>Max nesting</td><td><span class="mono">13</span></td></tr><tr><td>Size</td><td><span class="mono">35.4 kB</span></td></tr><tr><td>SHA-256</td><td><span class="mono">344341dbf76d8602a299864efd50dffb64d5f9050e64cd17c5a85119ecef2c56</span></td></tr></tbody></table></div></section>
+  <section class="tournament-matches"><div class="ranking-header"><h2>Source</h2><span class="tag">/home/hatch/workspace/llms-robot-arena/packages/bots/fable-5-1-max.js</span></div><div class="source-view"><pre><code>// fable-5-1-max (rules 0.2.2)
+// Doctrine: the wedge stays on the opponent at all times. A flank push costs the pinned robot
+// about 45 energy/s and the pusher a third of that, so never sit in a pin: slide out along my own
+// axis at once, and do the pinning myself when the opponent is flipped. Strike only a flank that
+// cannot be turned away in time, keep energy high with pickups, and never fall.
+export function tick(s, m) {
+  const PI = Math.PI, TAU = 2 * Math.PI;
+  const wrap = (a) =&gt; a - TAU * Math.round(a / TAU);
+  const clamp = (v, lo, hi) =&gt; (v &lt; lo ? lo : v &gt; hi ? hi : v);
+  const me = s.self, op = s.opponent;
+  const mem = m &amp;&amp; typeof m === &quot;object&quot; ? m : {};
+  const tick = s.tick, t = s.time;
+  const h = s.arena.nextHalfExtent;
+  const hSoon = Math.max(3, h - (t &gt; 58 ? 0.08 : 0));
+  const timeLeft = 120 - t;
+
+  // ---------- Geometry.
+  const dx = op.x - me.x, dy = op.y - me.y;
+  const dist = Math.sqrt(dx * dx + dy * dy) || 1e-6;
+  const ux = dx / dist, uy = dy / dist;
+  const bearing = Math.atan2(dy, dx);
+  const myErr = wrap(bearing - me.heading); // where they are, relative to my heading
+  const opErr = wrap(bearing + PI - op.heading); // where I am, relative to their heading
+  const myAbs = Math.abs(myErr), opAbs = Math.abs(opErr);
+  const cosH = Math.cos(me.heading), sinH = Math.sin(me.heading);
+  const oc = Math.cos(op.heading), os = Math.sin(op.heading);
+  const vLong = me.vx * cosH + me.vy * sinH;
+  const myTo = me.vx * ux + me.vy * uy;
+  const opTo = -(op.vx * ux + op.vy * uy);
+  const closing = myTo + opTo;
+  const myOut = Math.max(Math.abs(me.x), Math.abs(me.y));
+  const opActive = op.status === &quot;active&quot;, opFlipped = op.status === &quot;flipped&quot;;
+  const opCan = opActive &amp;&amp; op.energy &gt; 1; // can move and attack
+  const lc = s.lastContact;
+  const touching = !!lc &amp;&amp; tick - lc.tick &lt;= 1 &amp;&amp; dist &lt; 1.4;
+  const cTicks = touching ? (mem.cTicks || 0) + 1 : 0;
+  const wwTicks = touching &amp;&amp; lc.selfWedge &amp;&amp; lc.opponentWedge ? (mem.wwTicks || 0) + 1 : 0;
+  // Pusher profile: the share of time the opponent keeps its wedge on me. A blind charger never
+  // shows a flank to strike and cannot be shaken off by reversing (it just follows), so it gets
+  // the old doctrine instead: be pushed cheaply while there is room, lead it across holes.
+  const pf = 0.97 * (typeof mem.pf === &quot;number&quot; ? mem.pf : 0.5) + 0.03 * (opActive &amp;&amp; opAbs &lt; 0.45 ? 1 : 0);
+  const pusher = pf &gt; 0.86 &amp;&amp; t &gt; 3;
+
+  // ---------- One pass over the arena cells.
+  const hz = []; // holes and announced collapses: squares the center must never cross
+  const fire = []; // grates warning or burning
+  const chargers = []; // {x, y, ready, wait}
+  let myCell = null, opCell = null;
+  const central = []; // cell on each of the 16 central tiles, k = (x + 1.5) + (y + 1.5) * 4
+  const cells = s.arena.cells;
+  for (let i = 0; i &lt; cells.length; i++) {
+    const c = cells[i];
+    if (c.state === &quot;inactive&quot;) continue;
+    if (Math.abs(me.x - c.x) &lt;= 0.5 &amp;&amp; Math.abs(me.y - c.y) &lt;= 0.5) myCell = c;
+    if (Math.abs(op.x - c.x) &lt;= 0.5 &amp;&amp; Math.abs(op.y - c.y) &lt;= 0.5) opCell = c;
+    if (Math.abs(c.x) &lt; 2 &amp;&amp; Math.abs(c.y) &lt; 2) central[Math.round(c.x + 1.5) + Math.round(c.y + 1.5) * 4] = c;
+    if (c.type === &quot;hole&quot; || c.state === &quot;hole&quot; || (c.collapseIn !== null &amp;&amp; c.collapseIn !== undefined)) {
+      if (hz.length &lt; 24) hz.push(c);
+    } else if (c.type === &quot;flame&quot;) {
+      if (c.state === &quot;flaming&quot; || (c.state === &quot;warning&quot; &amp;&amp; c.timeUntilChange !== null &amp;&amp; c.timeUntilChange &lt; 1.2)) fire.push(c);
+    } else if (c.type === &quot;recharge&quot;) {
+      chargers.push({ x: c.x, y: c.y, ready: c.state === &quot;ready&quot;, wait: c.state === &quot;ready&quot; ? 0 : c.timeUntilChange ?? 8 });
+    }
+  }
+  // Segment (x0,y0)-&gt;(x1,y1) crosses the square of cell c grown by margin g.
+  const hits = (c, x0, y0, x1, y1, g) =&gt; {
+    const r = 0.5 + g;
+    const sx0 = Math.abs(x0 - c.x), sy0 = Math.abs(y0 - c.y);
+    if (sx0 &lt;= r &amp;&amp; sy0 &lt;= r) {
+      // Starting inside the grown square: only moving deeper counts as blocked.
+      const sx1 = Math.abs(x1 - c.x), sy1 = Math.abs(y1 - c.y);
+      return (sx1 &lt;= 0.52 &amp;&amp; sy1 &lt;= 0.52) || Math.max(sx1, sy1) &lt; Math.max(sx0, sy0) - 0.02;
+    }
+    let enter = 0, leave = 1;
+    let lo = c.x - r, hi = c.x + r, d = x1 - x0;
+    if (Math.abs(d) &lt; 1e-9) { if (x0 &lt; lo || x0 &gt; hi) return false; }
+    else { const a = (lo - x0) / d, b = (hi - x0) / d; enter = Math.max(enter, Math.min(a, b)); leave = Math.min(leave, Math.max(a, b)); if (enter &gt; leave) return false; }
+    lo = c.y - r; hi = c.y + r; d = y1 - y0;
+    if (Math.abs(d) &lt; 1e-9) { if (y0 &lt; lo || y0 &gt; hi) return false; }
+    else { const a = (lo - y0) / d, b = (hi - y0) / d; enter = Math.max(enter, Math.min(a, b)); leave = Math.min(leave, Math.max(a, b)); if (enter &gt; leave) return false; }
+    return true;
+  };
+  const blocked = (x0, y0, x1, y1, g, avoidFire) =&gt; {
+    for (let i = 0; i &lt; hz.length; i++) if (hits(hz[i], x0, y0, x1, y1, g)) return true;
+    if (avoidFire) for (let i = 0; i &lt; fire.length; i++) if (hits(fire[i], x0, y0, x1, y1, 0.05)) return true;
+    return false;
+  };
+  // Free distance from (px,py) along unit (sx,sy): edge of the square and first hazard.
+  const roomAlong = (px, py, sx, sy, lim) =&gt; {
+    let r = 1e9;
+    if (sx &gt; 1e-6) r = Math.min(r, (lim - px) / sx);
+    if (sx &lt; -1e-6) r = Math.min(r, (-lim - px) / sx);
+    if (sy &gt; 1e-6) r = Math.min(r, (lim - py) / sy);
+    if (sy &lt; -1e-6) r = Math.min(r, (-lim - py) / sy);
+    for (let i = 0; i &lt; hz.length; i++) {
+      const c = hz[i], q = 0.6;
+      let tmin = -1e9, tmax = 1e9;
+      if (Math.abs(sx) &lt; 1e-9) { if (px &lt; c.x - q || px &gt; c.x + q) continue; }
+      else { const a = (c.x - q - px) / sx, b = (c.x + q - px) / sx; tmin = Math.max(tmin, Math.min(a, b)); tmax = Math.min(tmax, Math.max(a, b)); }
+      if (Math.abs(sy) &lt; 1e-9) { if (py &lt; c.y - q || py &gt; c.y + q) continue; }
+      else { const a = (c.y - q - py) / sy, b = (c.y + q - py) / sy; tmin = Math.max(tmin, Math.min(a, b)); tmax = Math.min(tmax, Math.max(a, b)); }
+      if (tmax &gt;= Math.max(0, tmin) &amp;&amp; tmax &gt; 0) r = Math.min(r, Math.max(0, tmin));
+    }
+    return r;
+  };
+  const insideSoon = (x, y, margin) =&gt; Math.abs(x) &lt; hSoon - margin &amp;&amp; Math.abs(y) &lt; hSoon - margin;
+  const roomF = roomAlong(me.x, me.y, cosH, sinH, hSoon), roomB = roomAlong(me.x, me.y, -cosH, -sinH, hSoon);
+
+  // ---------- Steering helpers.
+  // PD heading controller; saturates for anything beyond about 0.3 rad.
+  const face = (ang, gain, kd) =&gt; clamp(wrap(ang - me.heading) * (gain || 3.2) - me.omega * (kd || 0.9), -1, 1);
+  // Tracking a moving opponent: feed the bearing rate forward so the nose does not lag a
+  // target crossing at speed (a lag of half a radian at impact is a flank).
+  const bRate = ((op.vx - me.vx) * -uy + (op.vy - me.vy) * ux) / Math.max(dist, 0.8);
+  const track = (ang, gain, kd) =&gt; clamp(wrap(ang - me.heading) * (gain || 3.5) + (bRate - me.omega) * (kd || 0.9) + bRate / 3, -1, 1);
+  // Pick a safe travel direction toward a goal; null when everything nearby is blocked.
+  const safeDir = (gx, gy, avoidFire) =&gt; {
+    const gdx = gx - me.x, gdy = gy - me.y;
+    const gd = Math.sqrt(gdx * gdx + gdy * gdy);
+    if (gd &lt; 0.03) return null;
+    const base = Math.atan2(gdy, gdx);
+    const offs = [0, 0.45, -0.45, 0.9, -0.9, 1.4, -1.4, 2.0, -2.0, 2.6, -2.6];
+    // Second pass: shorter step and any endpoint no further out than I already am, so a hole
+    // between me and the center never leaves me frozen at the edge.
+    for (let pass = 0; pass &lt; 2; pass++) {
+      const L = pass === 0 ? Math.min(gd, 2.0) + 0.35 : 1.0;
+      for (let i = 0; i &lt; offs.length; i++) {
+        const a = base + offs[i];
+        const ex = me.x + Math.cos(a) * L, ey = me.y + Math.sin(a) * L;
+        if (!insideSoon(ex, ey, 0.35) &amp;&amp; (pass === 0 || Math.max(Math.abs(ex), Math.abs(ey)) &gt; myOut - 0.05 || !insideSoon(ex, ey, 0.1))) continue;
+        if (!blocked(me.x, me.y, ex, ey, pass === 0 ? 0.22 : 0.12, avoidFire)) return a;
+      }
+    }
+    return null;
+  };
+  let rev = false;
+  const driveTo = (tx, ty, power, allowReverse, avoidFire) =&gt; {
+    const a = safeDir(tx, ty, avoidFire);
+    if (a === null) return { turn: 0, thrust: 0 };
+    const e = wrap(a - me.heading);
+    if (allowReverse &amp;&amp; Math.abs(e) &gt; PI / 2 + (mem.rev ? -0.5 : 0.5)) {
+      const er = wrap(e + PI);
+      rev = true;
+      return { turn: clamp(er * 3 - me.omega * 0.7, -1, 1), thrust: Math.abs(er) &lt; 0.5 ? -power : Math.abs(er) &lt; 1 ? -power * 0.3 : 0 };
+    }
+    return { turn: clamp(e * 3 - me.omega * 0.7, -1, 1), thrust: Math.abs(e) &lt; 0.4 ? power : Math.abs(e) &lt; 1 ? power * 0.3 : 0 };
+  };
+
+  // Time to impact at full thrust from here, and the aim point led by it so the contact lands
+  // inside my wedge even against an orbiting target.
+  const contactD = Math.max(0, dist - 0.72);
+  const v0 = Math.max(0, myTo);
+  const tImp = (-v0 + Math.sqrt(v0 * v0 + 2 * 6.5 * contactD)) / 6.5;
+  const lead = clamp(tImp * 0.9, 0.05, 0.6);
+  const aimX = op.x + op.vx * lead, aimY = op.y + op.vy * lead;
+  const aimBearing = Math.atan2(aimY - me.y, aimX - me.x);
+  const aimErr = wrap(aimBearing - me.heading);
+
+  let thrust = 0, turn = 0, mode = &quot;hold&quot;, until = 0, dir = mem.dir || 0;
+  let nextHome = typeof mem.home === &quot;number&quot; ? mem.home : -1;
+  const committed = (name) =&gt; mem.mode === name &amp;&amp; tick &lt; (mem.until || 0);
+  const memory = () =&gt; ({ mode, until, dir, rev, home: nextHome, cTicks, wwTicks, pf });
+
+  if (me.status === &quot;flipped&quot;) return { actions: { thrust: 0, turn: 0 }, memory: memory() };
+
+  // ---------- 0a. Coasting into a hazard: brake before anything else.
+  const speed0 = Math.abs(vLong);
+  const dir0x = vLong &gt;= 0 ? cosH : -cosH, dir0y = vLong &gt;= 0 ? sinH : -sinH;
+  const stop0 = (speed0 &gt; 0 ? speed0 / 1.6 - 3.125 * Math.log(1 + 0.2 * speed0) : 0) + 0.15;
+  const insideHz = hz.some((c) =&gt; Math.abs(me.x - c.x) &lt;= 0.5 &amp;&amp; Math.abs(me.y - c.y) &lt;= 0.5);
+  let urgent = false;
+  if (speed0 &gt; 0.12 &amp;&amp; !insideHz &amp;&amp; blocked(me.x, me.y, me.x + dir0x * (stop0 + 0.2), me.y + dir0y * (stop0 + 0.2), 0.04, false)) {
+    urgent = true; mode = &quot;brake&quot;;
+    thrust = -Math.sign(vLong);
+    turn = 0;
+  }
+
+  // ---------- 0b. My own tile: announced collapse or fire means leave now.
+  if (myCell &amp;&amp; !urgent) {
+    const collapsing = myCell.collapseIn !== null &amp;&amp; myCell.collapseIn !== undefined;
+    const burning = myCell.type === &quot;flame&quot; &amp;&amp; (myCell.state === &quot;flaming&quot; || (myCell.state === &quot;warning&quot; &amp;&amp; myCell.timeUntilChange !== null &amp;&amp; myCell.timeUntilChange &lt; 0.9));
+    if (collapsing || burning) {
+      urgent = true;
+      mode = &quot;exit&quot;;
+      const offX = me.x - myCell.x, offY = me.y - myCell.y;
+      const dirs = [[1, 0], [-1, 0], [0, 1], [0, -1]];
+      let best = null, bestScore = -1e9;
+      for (let i = 0; i &lt; 4; i++) {
+        const [sx, sy] = dirs[i];
+        const need = 0.55 - (offX * sx + offY * sy);
+        const ex = me.x + sx * (need + 0.3), ey = me.y + sy * (need + 0.3);
+        if (!insideSoon(ex, ey, 0.3)) continue;
+        if (blocked(me.x, me.y, ex, ey, 0.1, false)) continue;
+        const along = Math.abs(sx * cosH + sy * sinH); // 1 when aligned with my axis
+        // The opponent is a wall: a flipped or stalled one does not move out of my way.
+        const opAlong = (op.x - me.x) * sx + (op.y - me.y) * sy, opSide = Math.abs((op.x - me.x) * sy - (op.y - me.y) * sx);
+        const wall = opAlong &gt; 0 &amp;&amp; opAlong &lt; need + 1.2 &amp;&amp; opSide &lt; 1.0;
+        const score = -need * 2 + along * 1.5 - (wall ? 6 : 0);
+        if (score &gt; bestScore) { bestScore = score; best = { sx, sy, need }; }
+      }
+      if (best) {
+        // A hazard touching my tile leaves no room for a curved start: align first, then go.
+        let tight = false;
+        for (let i = 0; i &lt; hz.length; i++) if (Math.abs(hz[i].x - me.x) &lt; 0.95 &amp;&amp; Math.abs(hz[i].y - me.y) &lt; 0.95) tight = true;
+        const lim = tight ? 0.22 : 1.1;
+        const a = Math.atan2(best.sy, best.sx);
+        const e = wrap(a - me.heading);
+        if (Math.abs(e) &lt; PI / 2) { turn = clamp(e * 4 - me.omega * 0.8, -1, 1); thrust = Math.abs(e) &lt; lim ? 1 : 0; }
+        else { const er = wrap(e + PI); turn = clamp(er * 4 - me.omega * 0.8, -1, 1); thrust = Math.abs(er) &lt; lim ? -1 : 0; }
+      } else { const d = driveTo(0, 0, 1, true, false); turn = d.turn; thrust = d.thrust; }
+    }
+  }
+
+  // ---------- 1. Helpless opponent (flipped, or out of energy): ring it out along its axis if
+  // there is time, otherwise pin a flipped one, or set up the flip on an exhausted one.
+  let stuckFoe = false;
+  const exhausted = !opFlipped &amp;&amp; op.energy &lt;= 0.5;
+  if (mode === &quot;hold&quot; &amp;&amp; (opFlipped || exhausted)) {
+    const stuck = exhausted || op.energy &lt; 25; // cannot move, or cannot self-right without a pickup
+    const tLeft = stuck ? 1e3 : op.statusTimer;
+    const dPlus = roomAlong(op.x, op.y, oc, os, h), dMinus = roomAlong(op.x, op.y, -oc, -os, h);
+    const pushPlus = dPlus &lt;= dMinus;
+    const pdx = pushPlus ? oc : -oc, pdy = pushPlus ? os : -os;
+    const pushDist = pushPlus ? dPlus : dMinus;
+    const standX = op.x - pdx * 1.2, standY = op.y - pdy * 1.2;
+    const standD = Math.sqrt((standX - me.x) ** 2 + (standY - me.y) ** 2);
+    const behind = (me.x - op.x) * pdx + (me.y - op.y) * pdy &lt; -0.5;
+    const pushHeading = Math.atan2(pdy, pdx);
+    const aligned = Math.abs(wrap(pushHeading - me.heading)) &lt; 0.4;
+    const tRepos = standD / 2.2 + (behind &amp;&amp; aligned ? 0.1 : 1.0);
+    // Never push them across a ready charger: a pickup funds their self-righting.
+    let chargerOnPath = false;
+    for (let i = 0; i &lt; chargers.length; i++) if (chargers[i].ready &amp;&amp; hits(chargers[i], op.x, op.y, op.x + pdx * pushDist, op.y + pdy * pushDist, 0)) chargerOnPath = true;
+    // I follow 0.8 m behind their center on the same line, so my own room is theirs plus that.
+    const feasible = !chargerOnPath &amp;&amp; pushDist &lt; 9 &amp;&amp; me.energy &gt; 12 + pushDist * 5 &amp;&amp; insideSoon(standX, standY, 0.4) &amp;&amp; !blocked(standX, standY, standX + pdx * 0.5, standY + pdy * 0.5, 0.1, false) &amp;&amp; (behind || !blocked(me.x, me.y, standX, standY, 0.15, true));
+    const canRingOut = feasible &amp;&amp; tRepos + 0.8 + pushDist / 2.2 &lt; tLeft;
+    if (canRingOut || (committed(&quot;push&quot;) &amp;&amp; feasible)) {
+      mode = &quot;push&quot;; until = tick + 30;
+      if (behind &amp;&amp; dist &lt; 1.6) { turn = face(aligned ? bearing : pushHeading, 4, 0.8); thrust = aligned || myAbs &lt; 0.5 ? 1 : 0.4; }
+      else {
+        const d = driveTo(standX, standY, standD &gt; 1.2 ? 1 : 0.6, false, true);
+        turn = d.turn; thrust = d.thrust;
+        if (dist &lt; 1.1 &amp;&amp; myAbs &lt; 0.9 &amp;&amp; !behind) thrust = -0.5; // do not shove them the wrong way
+      }
+    } else if (exhausted) {
+      // Cannot turn: any hit outside its wedge at speed flips it, and a flip at zero energy is
+      // final. Back off to striking distance on its flank; section 3 fires the strike.
+      if (opAbs &lt; 0.8 || (dist &lt; 2.2 &amp;&amp; myAbs &gt; 0.6)) {
+        mode = &quot;circle&quot;;
+        const px = -os, py = oc;
+        const side = (me.x - op.x) * px + (me.y - op.y) * py &gt;= 0 ? 1 : -1;
+        const d = driveTo(op.x + px * side * 2.4, op.y + py * side * 2.4, 0.7, false, true);
+        turn = d.turn; thrust = d.thrust;
+      } else if (dist &lt; 2.2) {
+        mode = &quot;backoff&quot;; turn = face(bearing, 4, 0.8); thrust = roomB &gt; 1.5 ? -0.8 : 0;
+      }
+    } else if (stuck) {
+      stuckFoe = true; // harmless for the rest of the match: play safe, keep energy
+    } else if (tLeft &gt; 0.45 &amp;&amp; (me.energy &gt; 60 || op.energy - 45 * tLeft &lt; 25)) {
+      // Pin: wedge on their side, perpendicular to their heading, full thrust. A lateral push
+      // barely moves them (grip) but costs them about 45 energy/s.
+      mode = &quot;pin&quot;;
+      const px = -os, py = oc;
+      let side = (me.x - op.x) * px + (me.y - op.y) * py &gt;= 0 ? 1 : -1;
+      let sx = op.x + px * side * 1.1, sy = op.y + py * side * 1.1;
+      if (!insideSoon(sx, sy, 0.4) || blocked(op.x, op.y, sx, sy, 0.1, true)) { side = -side; sx = op.x + px * side * 1.1; sy = op.y + py * side * 1.1; }
+      const sd = Math.sqrt((sx - me.x) ** 2 + (sy - me.y) ** 2);
+      const wedgeOn = touching &amp;&amp; lc.selfWedge;
+      if (wedgeOn &amp;&amp; roomF &gt; 0.8) { turn = face(bearing, 4, 0.8); thrust = 1; }
+      else if (dist &lt; 1.35 &amp;&amp; myAbs &lt; 0.7 &amp;&amp; roomF &gt; 0.8) { turn = face(bearing, 4, 0.8); thrust = 0.9; }
+      else if (sd &lt; 0.3 || (dist &lt; 1.5 &amp;&amp; myAbs &lt; 1.2)) { turn = face(bearing, 4, 0.8); thrust = myAbs &lt; 0.4 &amp;&amp; roomF &gt; 0.8 ? 0.6 : 0; }
+      else { const d = driveTo(sx, sy, sd &gt; 1.5 ? 1 : 0.6, false, true); turn = d.turn; thrust = d.thrust; }
+    } else {
+      // Self-righting imminent: hold 1.5 m off with the wedge on them, ready for the next strike.
+      mode = &quot;guard&quot;;
+      const gx = op.x - ux * 1.5, gy = op.y - uy * 1.5;
+      const gd = Math.sqrt((gx - me.x) ** 2 + (gy - me.y) ** 2);
+      if (gd &gt; 0.3) { const d = driveTo(gx, gy, 0.6, true, true); turn = d.turn; thrust = d.thrust; }
+      else { turn = face(bearing, 4, 0.8); thrust = 0; }
+    }
+  }
+
+  // ---------- 2. Contact with an active opponent.
+  const slideOn = committed(&quot;slide&quot;), pivotOn = committed(&quot;pivot&quot;);
+  if (mode === &quot;hold&quot; &amp;&amp; !opFlipped &amp;&amp; (touching || slideOn || pivotOn)) {
+    const myW = touching &amp;&amp; lc.selfWedge, opW = touching &amp;&amp; lc.opponentWedge;
+    if (myW &amp;&amp; !opW) {
+      // My wedge on their flank: push while it drains them (about 45/s against a third for me)
+      // or moves them toward a drop; otherwise back off and set up a real strike.
+      const roomOp = roomAlong(op.x, op.y, cosH, sinH, hSoon);
+      const shove = roomOp &lt; 2.5 &amp;&amp; roomF &gt; roomOp + 0.9;
+      const clear = roomF &gt; 1.0 &amp;&amp; !blocked(me.x, me.y, me.x + cosH * 0.9, me.y + sinH * 0.9, 0.1, false);
+      turn = face(bearing, 4, 0.8);
+      // A drain costs me a third of what it costs them, but they recharge: only worth it with an
+      // energy lead, near their exhaustion, or into a drop. Otherwise back off for a real strike.
+      const worth = shove || (op.energy &gt; 8 &amp;&amp; ((me.energy &gt; op.energy + 40 &amp;&amp; me.energy &gt; 120) || op.energy &lt; 30));
+      if (clear &amp;&amp; worth) { mode = &quot;push&quot;; until = 0; thrust = 1; }
+      else { mode = &quot;backoff&quot;; until = 0; thrust = roomB &gt; 1.5 ? -0.8 : 0; }
+    } else if (slideOn) {
+      // Keep sliding, no steering, until the contact has been broken for a few ticks.
+      if (!touching &amp;&amp; (!lc || tick - lc.tick &gt;= 8) &amp;&amp; dist &gt; 1.3) { mode = &quot;brace&quot;; turn = face(bearing, 4, 0.8); thrust = Math.abs(vLong) &gt; 0.5 ? -Math.sign(vLong) * 0.6 : 0; }
+      else { mode = &quot;slide&quot;; until = mem.until; thrust = (dir &gt; 0 ? roomF : roomB) &gt; 0.9 ? dir : 0; turn = 0; }
+    } else if (pivotOn &amp;&amp; dist &lt; 2.5 &amp;&amp; (touching || !lc || tick - lc.tick &lt; 6 || myTo &lt; -1)) {
+      mode = &quot;pivot&quot;; until = mem.until;
+      if (roomB &gt; 2.1 + Math.max(0, -vLong) * 0.5) { turn = dir; thrust = -1; }
+      else { turn = face(bearing, 4, 0.8); thrust = 1; }
+    } else if (pusher &amp;&amp; myAbs &lt; 1.0 &amp;&amp; touching) {
+      // A blind pusher: let it carry me at a trickle of thrust (it pays more than I do) and hold
+      // the line with full thrust only when the edge is close.
+      mode = &quot;brace&quot;; turn = face(bearing, 4, 0.8);
+      const roomBack = roomAlong(me.x, me.y, -ux, -uy, hSoon);
+      thrust = roomBack &lt; 2.4 + Math.max(0, -vLong) * 0.6 ? 1 : 0.05;
+    } else if (myAbs &lt; 1.0 &amp;&amp; ((myTo &lt; -0.5 &amp;&amp; opTo &gt; -0.2) || cTicks &gt;= 3)) {
+      // Pushed from the front. Face to face the contact locks my rotation; reversing hard while
+      // turning breaks it in a tick (measured: about 15 energy against 45 for holding and 100
+      // for a thrust stall). Without room behind me the stall is all that keeps me on the platform.
+      const need = 2.1 + Math.max(0, -vLong) * 0.5;
+      mode = &quot;pivot&quot;; until = tick + 18;
+      const roomL = roomAlong(me.x, me.y, -sinH, cosH, hSoon), roomR = roomAlong(me.x, me.y, sinH, -cosH, hSoon);
+      dir = roomL &gt;= roomR ? 1 : -1;
+      if (roomB &gt; need) { turn = dir; thrust = -1; }
+      else { turn = face(bearing, 4, 0.8); thrust = 1; }
+    } else if (opW &amp;&amp; !myW &amp;&amp; myAbs &gt;= 1.0) {
+      // Pinned on the side or rear: slide out along my own axis without steering (measured:
+      // a straight reverse costs about 9 energy, steering while sliding 45, stopping to face
+      // them 130). Backward is cheaper because their wedge then slides off my front sector.
+      mode = &quot;slide&quot;; until = tick + 45;
+      const need = 1.6 + Math.abs(vLong) * 0.5;
+      dir = roomB &gt; need ? -1 : roomF &gt; need ? 1 : 0;
+      thrust = dir; turn = 0;
+    } else {
+      // A brief bounce: keep the wedge on them and kill any backward drift.
+      mode = &quot;brace&quot;; turn = face(bearing, 4, 0.8);
+      thrust = vLong &lt; -0.4 &amp;&amp; roomF &gt; 1 ? 0.6 : 0;
+    }
+  }
+
+  // ---------- 3. Strike: hit a flank they cannot turn away before impact.
+  if (mode === &quot;hold&quot; &amp;&amp; !opFlipped &amp;&amp; dist &lt; 4.6 &amp;&amp; me.status === &quot;active&quot;) {
+    const vImp = Math.min(5, v0 + 6.5 * tImp);
+    const vClose = vImp + opTo;
+    // Their plausible rotation toward me before impact: a reaction delay, then three quarters
+    // of the physical maximum. At 5 m/s any sector but the wedge itself flips, so a front-sector
+    // prediction still scores.
+    const T = Math.max(0, tImp - 0.15);
+    let reach = 0.75 * (T &lt; 0.55 ? 2.7 * T * T : 3 * T - 0.82);
+    if (op.energy &lt; 6) reach *= op.energy / 6;
+    const wTo = -Math.sign(opErr) * op.omega;
+    const angAt = opAbs - reach - Math.max(0, wTo) * Math.min(T, 0.3);
+    const lev = angAt &gt; 2.53 ? 0.85 : angAt &gt; 1.22 ? 1 : angAt &gt; 0.65 ? 0.6 : 0;
+    const score = vClose * Math.cos(Math.min(Math.abs(aimErr), 0.6)) * lev;
+    const pathOk = insideSoon(aimX, aimY, 0.6) &amp;&amp; !blocked(me.x, me.y, aimX, aimY, 0.12, false) &amp;&amp; roomAlong(me.x, me.y, Math.cos(aimBearing), Math.sin(aimBearing), hSoon) &gt; dist + 1.0;
+    const immune = op.status === &quot;recovering&quot; &amp;&amp; op.statusTimer &gt; tImp;
+    // A side-on target inside 2.8 m cannot bring its wedge round in time: the hit is cheap for
+    // me whatever happens and usually a flip, so take it even when the score is marginal.
+    const cheap = opAbs &gt; 1.25 &amp;&amp; dist &lt; 2.8 &amp;&amp; opTo &lt; 1.0 &amp;&amp; angAt &gt; 0.75 &amp;&amp; me.energy &gt; 100;
+    const go = lev &gt; 0 &amp;&amp; (score &gt; 2.7 || cheap) &amp;&amp; Math.abs(aimErr) &lt; 0.7 &amp;&amp; pathOk &amp;&amp; !immune &amp;&amp; me.energy &gt; 40;
+    const keep = committed(&quot;strike&quot;) &amp;&amp; lev &gt; 0 &amp;&amp; Math.abs(aimErr) &lt; 0.9 &amp;&amp; pathOk &amp;&amp; !immune &amp;&amp; opAbs &gt; 0.9;
+    if (go || keep) {
+      mode = &quot;strike&quot;; until = committed(&quot;strike&quot;) ? mem.until : tick + 40;
+      turn = track(aimBearing, 4, 0.7);
+      thrust = Math.abs(aimErr) &lt; 0.5 ? 1 : 0.3;
+    } else if (mem.mode === &quot;strike&quot; &amp;&amp; dist &lt; 2.2 &amp;&amp; closing &gt; 1.5 &amp;&amp; opAbs &lt; 0.9) {
+      mode = &quot;abort&quot;; thrust = -1; turn = track(aimBearing, 4, 0.7);
+    }
+  }
+
+  // ---------- 4. Hold: face them, manage energy and position.
+  if (mode === &quot;hold&quot;) {
+    const threat = opCan &amp;&amp; !stuckFoe &amp;&amp; (dist &lt; 6.5 || (closing &gt; 2.5 &amp;&amp; dist &lt; 9));
+    // Ambush: a hole already on the line between us while they come at me. Standing still keeps
+    // it there; a blind charge drops in, a careful one has to go round.
+    let lineHole = false;
+    if (opCan &amp;&amp; opTo &gt; 0.8 &amp;&amp; dist &gt; 2.0 &amp;&amp; !touching) {
+      for (let i = 0; i &lt; hz.length; i++) {
+        const c = hz[i];
+        if (c.state !== &quot;hole&quot;) continue;
+        const along = (c.x - op.x) * -ux + (c.y - op.y) * -uy;
+        if (along &lt; 1.0 || along &gt; dist - 0.9) continue;
+        const perp = Math.abs((c.x - op.x) * uy - (c.y - op.y) * ux);
+        if (perp &lt; 0.45) { lineHole = true; break; }
+      }
+    }
+    turn = threat ? track(aimBearing, 3.5, 0.9) : clamp(face(bearing, 1.2, 0.9), -0.35, 0.35);
+
+    // Energy plan: hold a post 1.25 m from a charger on the opponent&#39;s side of it. A pickup is
+    // then a short reverse with the wedge still on them, and the post itself is central ground.
+    let best = null, bestCost = 1e9;
+    for (let i = 0; i &lt; chargers.length; i++) {
+      const c = chargers[i];
+      if (!insideSoon(c.x, c.y, 0.7)) continue;
+      if (!c.ready &amp;&amp; c.wait &gt; 4.5) continue;
+      const cd = Math.sqrt((c.x - me.x) ** 2 + (c.y - me.y) ** 2);
+      const od = Math.sqrt((c.x - op.x) ** 2 + (c.y - op.y) ** 2);
+      let vx = op.x - c.x, vy = op.y - c.y;
+      if (!threat || dist &gt; 7) { vx = -c.x; vy = -c.y; } // nobody near: post on the center side
+      const vl = Math.sqrt(vx * vx + vy * vy) || 1;
+      const px = c.x + (vx / vl) * 1.25, py = c.y + (vy / vl) * 1.25;
+      if (!insideSoon(px, py, 0.6) || blocked(c.x, c.y, px, py, 0.05, false)) continue;
+      const pd = Math.sqrt((px - me.x) ** 2 + (py - me.y) ** 2);
+      const off = Math.abs(wrap(Math.atan2(py - me.y, px - me.x) - bearing));
+      const exposure = Math.min(off, PI - off); // 0 when the route runs along the line between us
+      let cost = pd + c.wait * 0.6 + Math.max(Math.abs(c.x), Math.abs(c.y)) * 0.15;
+      if (opCan &amp;&amp; od &lt; 1.6 &amp;&amp; od &lt; cd) cost += 4; // they are on it
+      if (threat &amp;&amp; dist &lt; 5 &amp;&amp; pd &gt; 0.5) cost += exposure * 2;
+      if (pd &gt; 1 &amp;&amp; blocked(me.x, me.y, px, py, 0.2, true)) cost += 3;
+      if (cost &lt; bestCost) { bestCost = cost; best = { x: c.x, y: c.y, ready: c.ready, wait: c.wait, cd, od, px, py, pd, exposure }; }
+    }
+    const finale = timeLeft &lt; 4.5;
+    const atPost = !!best &amp;&amp; best.pd &lt; 0.55;
+    const wantE = me.energy &lt;= 240 || (finale &amp;&amp; me.energy &lt; 296) || (me.energy &lt;= 285 &amp;&amp; atPost &amp;&amp; !threat);
+    // A flank shown to a charging opponent is a flip: lateral moves need distance and a slow foe.
+    // Running dry is a certain loss, though, so the lower the energy the more exposure is taken.
+    const charging = opTo &gt; 2.5 &amp;&amp; opAbs &lt; 0.8;
+    const canMove = !lineHole &amp;&amp; (!threat || (dist &gt; 3.5 &amp;&amp; opTo &lt; 1.2) || (dist &gt; 6 &amp;&amp; opTo &lt; 3) || (!!best &amp;&amp; best.exposure &lt; 0.5 &amp;&amp; dist &gt; 2) || (me.energy &lt; 110 &amp;&amp; dist &gt; 1.8 &amp;&amp; opTo &lt; 1)) &amp;&amp; !(opCan &amp;&amp; opTo &gt; 1.5 &amp;&amp; me.energy &gt; 150);
+    const grab = !!best &amp;&amp; best.ready &amp;&amp; !charging &amp;&amp; (
+      (me.energy &lt;= 240 &amp;&amp; best.cd &lt; 2.2 &amp;&amp; (dist &gt; 2.0 || best.exposure &lt; 0.9)) ||
+      (me.energy &lt;= 150 &amp;&amp; best.cd &lt; 4 &amp;&amp; dist &gt; 1.5) ||
+      (me.energy &lt;= 150 &amp;&amp; best.cd &lt; 5.5 &amp;&amp; opTo &lt; -0.8) || // they are leaving: refuel, do not chase
+      (me.energy &lt;= 80 &amp;&amp; best.cd &lt; 6));
+    // Hole shield: with the opponent coming from a distance, stand just beyond a hole on its
+    // line. A blind charge drops in (this alone decides a third of the matches against the
+    // reference controller); a careful one has to go round, which buys time and angles.
+    let shX = null, shY = null, shD = 1e9;
+    if (opCan &amp;&amp; !lineHole &amp;&amp; opTo &gt; 0.5 &amp;&amp; dist &gt; 2.2 &amp;&amp; me.energy &gt; 100 &amp;&amp; (pusher || dist &gt; 4 || t &lt; 4)) {
+      for (let i = 0; i &lt; hz.length; i++) {
+        const c = hz[i];
+        if (c.state !== &quot;hole&quot;) continue;
+        const vx0 = c.x - op.x, vy0 = c.y - op.y, vl = Math.sqrt(vx0 * vx0 + vy0 * vy0) || 1;
+        if (vl &gt; dist + 1.5 || vl &lt; 1.2) continue;
+        const px = c.x + (vx0 / vl) * 1.5, py = c.y + (vy0 / vl) * 1.5;
+        if (!insideSoon(px, py, 0.8)) continue;
+        let bad = false;
+        for (let k = 0; k &lt; hz.length; k++) if (k !== i &amp;&amp; Math.abs(hz[k].x - px) &lt; 1.1 &amp;&amp; Math.abs(hz[k].y - py) &lt; 1.1) bad = true;
+        if (bad) continue;
+        const dme = Math.sqrt((px - me.x) ** 2 + (py - me.y) ** 2);
+        if (dme &gt; (opTo &gt; 1.2 ? 7 : 4) || dme &gt; vl - 0.3 || dme &gt; dist * 0.8) continue; // there before them
+        if (dme &gt; 0.5 &amp;&amp; blocked(me.x, me.y, px, py, 0.2, true)) continue;
+        if (dme &lt; shD) { shD = dme; shX = px; shY = py; }
+      }
+    }
+    if (shX !== null &amp;&amp; shD &gt; 0.35) {
+      mode = &quot;shield&quot;;
+      const d = driveTo(shX, shY, dist &gt; 3 ? 0.95 : 0.75, dist &lt; 3, true);
+      turn = d.turn; thrust = d.thrust;
+    } else if (lineHole &amp;&amp; !(grab &amp;&amp; me.energy &lt;= 150)) {
+      mode = &quot;ambush&quot;; turn = track(aimBearing, 3.5, 0.9); thrust = Math.abs(vLong) &gt; 0.3 ? -Math.sign(vLong) * 0.5 : 0;
+    } else if (best &amp;&amp; wantE &amp;&amp; best.ready &amp;&amp; best.cd &lt; 2.2 &amp;&amp; (atPost || canMove || grab) &amp;&amp; (!threat || dist &gt; 1.5 || grab)) {
+      // Collect: through the cell center and out again; reverse keeps the wedge on them.
+      mode = &quot;collect&quot;;
+      const d = driveTo(best.x + (best.x - me.x) * 0.2, best.y + (best.y - me.y) * 0.2, 0.8, threat, true);
+      turn = d.turn; thrust = d.thrust;
+    } else if (best &amp;&amp; grab &amp;&amp; best.cd &lt; 6) {
+      // Low and the cell is close but not ready or not quite in reach: go for it anyway.
+      mode = &quot;collect&quot;;
+      const d = driveTo(best.x + (best.x - me.x) * 0.2, best.y + (best.y - me.y) * 0.2, 0.8, threat, true);
+      turn = d.turn; thrust = d.thrust;
+      if (!best.ready &amp;&amp; best.cd &lt; 1.3 &amp;&amp; best.wait &gt; 0.3) { thrust = 0; turn = track(aimBearing, 3.5, 0.9); } // hold off the cell until ready
+    } else if (best &amp;&amp; !atPost &amp;&amp; canMove &amp;&amp; (wantE || !threat || best.pd &lt; 3)) {
+      mode = &quot;post&quot;;
+      const d = driveTo(best.px, best.py, best.pd &gt; 2 ? 0.8 : 0.5, threat, true);
+      turn = d.turn; thrust = d.thrust;
+    } else if (threat) {
+      // Range control: never let a circling opponent inside 1.7 m, meet a charge with a little
+      // reverse, close in slowly otherwise. The wedge stays on them throughout.
+      const incoming = opTo &gt; 2 &amp;&amp; opAbs &lt; 0.8;
+      if (pusher &amp;&amp; dist &lt; 3.4 &amp;&amp; opTo &gt; 1.2 &amp;&amp; myOut &lt; hSoon - 2.2) {
+        // Back away along a clear path with the wedge on it: its straight line meets the holes
+        // before it meets me.
+        mode = &quot;flee&quot;;
+        const d = driveTo(me.x - ux * 2.5, me.y - uy * 2.5, 0.8, true, true);
+        if (d.thrust !== 0 || d.turn !== 0) { turn = d.turn; thrust = d.thrust; }
+        else { turn = track(aimBearing, 3.5, 0.9); thrust = 0; }
+      } else if (incoming &amp;&amp; opTo &gt; 3.5 &amp;&amp; dist &lt; 1.9 &amp;&amp; opAbs &lt; 0.6 &amp;&amp; roomB &gt; 3.0 &amp;&amp; !pusher) {
+        // A full-speed charge: reverse hard while turning so it grazes past instead of pushing
+        // me (measured: one tick of contact). Reversing also keeps any hit below the flip score.
+        mode = &quot;pivot&quot;; until = tick + 18;
+        const roomL = roomAlong(me.x, me.y, -sinH, cosH, hSoon), roomR = roomAlong(me.x, me.y, sinH, -cosH, hSoon);
+        dir = roomL &gt;= roomR ? 1 : -1;
+        turn = dir; thrust = -1;
+      }
+      // Yielding ground is how one ends up at the edge: reverse only from a central position.
+      else if (incoming) thrust = Math.abs(vLong) &gt; 0.3 ? -Math.sign(vLong) * 0.5 : 0; // meet a charge standing still
+      else if (dist &lt; 1.5 &amp;&amp; roomB &gt; 2.5 &amp;&amp; myOut &lt; hSoon - 2.5 &amp;&amp; myAbs &lt; 1.0) thrust = -0.5;
+      else if (dist &gt; 3.2 &amp;&amp; myAbs &lt; 0.5 &amp;&amp; opTo &lt; 0.5 &amp;&amp; myOut &lt; hSoon - 1.6 &amp;&amp; roomF &gt; dist) thrust = 0.35;
+      else thrust = Math.abs(vLong) &gt; 0.4 ? -Math.sign(vLong) * 0.4 : 0;
+      // Do not wear my tile through: alone it lasts 12 s, shared 6 s.
+      const shared = opCell &amp;&amp; myCell &amp;&amp; opCell.id === myCell.id;
+      if (myCell &amp;&amp; myCell.integrity &lt; (shared ? 0.45 : 0.2) &amp;&amp; thrust === 0) thrust = roomF &gt;= roomB ? 0.5 : -0.5;
+    } else {
+      // Far or harmless: sit on a fresh central tile away from hazards.
+      const tileScore = (hx, hy) =&gt; {
+        if (!insideSoon(hx, hy, 0.7)) return -1e9;
+        let sc = -0.7 * Math.max(Math.abs(hx), Math.abs(hy));
+        let sides = 0;
+        for (let i = 0; i &lt; hz.length; i++) {
+          const ddx = Math.abs(hz[i].x - hx), ddy = Math.abs(hz[i].y - hy);
+          if (ddx &lt; 0.6 &amp;&amp; ddy &lt; 0.6) return -1e9;
+          if (ddx &lt; 1.6 &amp;&amp; ddy &lt; 1.6) { sc -= 2; if (ddx &lt; 0.6 || ddy &lt; 0.6) sides++; }
+        }
+        if (sides &gt;= 2) sc -= 12; else if (sides === 1) sc -= 1;
+        for (let i = 0; i &lt; fire.length; i++) if (Math.abs(fire[i].x - hx) &lt; 0.6 &amp;&amp; Math.abs(fire[i].y - hy) &lt; 0.6) sc -= 3;
+        const c = central[Math.round(hx + 1.5) + Math.round(hy + 1.5) * 4];
+        if (c) { sc -= 5 * (1 - c.integrity); if (c.type === &quot;recharge&quot;) sc -= 1.5; if (c.type === &quot;flame&quot;) sc -= 2; }
+        if (Math.abs(op.x - hx) &lt; 0.6 &amp;&amp; Math.abs(op.y - hy) &lt; 0.6) sc -= 3;
+        return sc;
+      };
+      let home = nextHome;
+      let hx = home &gt;= 0 ? (home % 4) - 1.5 : 1e9, hy = home &gt;= 0 ? Math.floor(home / 4) - 1.5 : 1e9;
+      const onHome = home &gt;= 0 &amp;&amp; Math.abs(me.x - hx) &lt;= 0.5 &amp;&amp; Math.abs(me.y - hy) &lt;= 0.5;
+      const worn = !!(myCell &amp;&amp; myCell.integrity &lt; 0.25);
+      const curScore = home &gt;= 0 ? tileScore(hx, hy) : -1e9;
+      if (home &lt; 0 || curScore &lt; -50 || (worn &amp;&amp; onHome) || tick % 12 === 0) {
+        let bk = -1, bs = -1e9, bx = 0, by = 0;
+        for (let k = 0; k &lt; 16; k++) {
+          const cx = (k % 4) - 1.5, cy = Math.floor(k / 4) - 1.5;
+          if (worn &amp;&amp; Math.abs(me.x - cx) &lt;= 0.5 &amp;&amp; Math.abs(me.y - cy) &lt;= 0.5) continue;
+          const sc = tileScore(cx, cy) - 0.3 * (Math.abs(cx - me.x) + Math.abs(cy - me.y));
+          if (sc &gt; bs) { bs = sc; bk = k; bx = cx; by = cy; }
+        }
+        if (bk &gt;= 0 &amp;&amp; (home &lt; 0 || curScore &lt; -50 || (worn &amp;&amp; onHome) || bs &gt; curScore + 3.5)) { home = bk; hx = bx; hy = by; }
+      }
+      nextHome = home;
+      const goalD = Math.sqrt((hx - me.x) ** 2 + (hy - me.y) ** 2);
+      if (goalD &gt; 0.35) { const d = driveTo(hx, hy, goalD &gt; 2.5 ? 0.6 : 0.4, opCan &amp;&amp; dist &lt; 8, true); turn = d.turn; thrust = d.thrust; }
+    }
+  }
+
+  // ---------- 5. Safety override: never leave the square, never coast into a hole.
+  if (!urgent) {
+    const speed = Math.abs(vLong);
+    const dirx = vLong &gt;= 0 ? cosH : -cosH, diry = vLong &gt;= 0 ? sinH : -sinH;
+    // Being pushed, only drag slows the pair: my motors cannot shorten the stop.
+    const pushed = touching &amp;&amp; myTo &lt; -0.3 &amp;&amp; opTo &gt; -0.2;
+    const stop = (speed &gt; 0 ? (pushed ? speed / 1.6 : speed / 1.6 - 3.125 * Math.log(1 + 0.2 * speed)) : 0) + (pushed ? 0.3 : 0.12);
+    const sx = me.x + dirx * stop, sy = me.y + diry * stop;
+    const hardLimit = hSoon - 0.3;
+    const projOut = Math.max(Math.abs(sx), Math.abs(sy));
+    const holeAhead = speed &gt; 0.15 &amp;&amp; blocked(me.x, me.y, sx + dirx * 0.2, sy + diry * 0.2, 0.05, false);
+    const busy = mode !== &quot;hold&quot; &amp;&amp; mode !== &quot;brace&quot; &amp;&amp; mode !== &quot;guard&quot;;
+    const softLimit = opCan &amp;&amp; dist &lt; 3.5 ? hSoon - 1.4 : hSoon - 0.9;
+    if (projOut &gt; hardLimit || holeAhead) {
+      const movingOut = speed &gt; 0.25 &amp;&amp; (holeAhead || me.vx * sx + me.vy * sy &gt; 0);
+      const power = me.energy &lt; 3 ? 0.3 : 1;
+      if (movingOut) {
+        // Brake. A pivot in progress keeps its turn: turning sideways is itself the brake.
+        thrust = -Math.sign(vLong) * power;
+        if (mode !== &quot;pivot&quot;) {
+          mode = &quot;escape&quot;; until = 0;
+          if (!holeAhead) {
+            const toC = Math.atan2(-me.y, -me.x);
+            turn = Math.abs(wrap(toC - me.heading)) &lt; PI / 2 ? face(toC, 3, 0.7) : face(toC + PI, 3, 0.7);
+          }
+        }
+      } else if (!touching) {
+        // In contact at the edge the contact logic keeps its commands: driving toward the
+        // center would mean driving into the pusher.
+        mode = &quot;escape&quot;; until = 0;
+        const d = driveTo(0, 0, power, true, false);
+        thrust = d.thrust; turn = d.turn;
+      }
+    } else if (myOut &gt; softLimit &amp;&amp; !busy &amp;&amp; !touching) {
+      const urgentEdge = myOut &gt; softLimit + 0.5;
+      const cb = Math.atan2(-me.y, -me.x);
+      const toC = wrap(cb - me.heading);
+      const fwdFree = !blocked(me.x, me.y, me.x + cosH * 1.2, me.y + sinH * 1.2, 0.2, false);
+      const bwdFree = !blocked(me.x, me.y, me.x - cosH * 1.2, me.y - sinH * 1.2, 0.2, false);
+      if (opCan &amp;&amp; dist &lt; 3 &amp;&amp; !urgentEdge) {
+        // Keep the wedge on them; creep toward the center along my own axis.
+        thrust = Math.abs(toC) &lt; PI / 2 &amp;&amp; fwdFree ? 0.4 : bwdFree ? -0.4 : 0;
+      } else {
+        const d = driveTo(0, 0, urgentEdge ? 0.8 : 0.4, opCan &amp;&amp; dist &lt; 6, true);
+        thrust = d.thrust; turn = d.turn;
+      }
+    }
+  }
+
+  // ---------- Final gate: thrust only along a clear axis (a hole beside me is one turn away).
+  if (thrust &gt; 0.06 || thrust &lt; -0.06) {
+    const sgn = thrust &gt; 0 ? 1 : -1;
+    const ahead = 0.45 + Math.abs(vLong) * 0.35;
+    const px = me.x + cosH * sgn * ahead, py = me.y + sinH * sgn * ahead;
+    const outAhead = Math.max(Math.abs(px), Math.abs(py));
+    if ((!insideHz &amp;&amp; blocked(me.x, me.y, px, py, 0.08, false)) || (outAhead &gt; hSoon - 0.25 &amp;&amp; outAhead &gt; myOut)) {
+      thrust = vLong * sgn &gt; 0.2 ? -sgn * 0.6 : 0;
+    }
+  }
+
+  return { actions: { thrust: clamp(thrust, -1, 1), turn: clamp(turn, -1, 1) }, memory: memory() };
+}
+</code></pre></div></section>
+  <p class="tournament-note">Load this controller in the <a class="text-link" href="../../">arena</a>, or read the rules it plays under in the <a class="text-link" href="../../rules/">spec</a>.</p></main>
+<footer class="footer"><span><a href="https://github.com/nigrosimone/llms-robot-arena" title="View llms-robot-arena on GitHub">llms-robot-arena</a></span><nav class="footer-links" aria-label="Reference pages"><a href="../../bots/">Controllers</a></nav><span>Code makes the difference.</span><span>ENGINE 0.2.2-r2</span></footer>
+
+</body>
+</html>

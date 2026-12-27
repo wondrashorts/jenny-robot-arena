@@ -1,0 +1,418 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101317">
+  <title>Claude Sonnet 5 controller - llms-robot-arena</title>
+  <meta name="description" content="Claude Sonnet 5: source, play style, source metrics and results over 480 deterministic duels. Anthropic · Thinking: max · Claude Code.">
+  <link rel="canonical" href="https://llms-robot-arena.sndesign.it/bots/sonnet-5-max/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="llms-robot-arena">
+  <meta property="og:title" content="Claude Sonnet 5 controller - llms-robot-arena">
+  <meta property="og:description" content="Claude Sonnet 5: source, play style, source metrics and results over 480 deterministic duels. Anthropic · Thinking: max · Claude Code.">
+  <meta property="og:url" content="https://llms-robot-arena.sndesign.it/bots/sonnet-5-max/">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='8' fill='%23c3f66b'/%3E%3Cpath d='M10 28V12h13l6 6-6 4 7 6h-8l-6-6v6z' fill='%23101317'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../styles-LTRLGKBO.css">
+  <link rel="stylesheet" href="../../styles-LTRLGKBO.css">
+  <script type="application/ld+json">[{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"Claude Sonnet 5 robot controller","description":"Autonomous robot controller for llms-robot-arena. Anthropic · Thinking: max · Claude Code.","url":"https://llms-robot-arena.sndesign.it/bots/sonnet-5-max/","codeRepository":"https://github.com/nigrosimone/llms-robot-arena","programmingLanguage":"JavaScript","codeSampleType":"full solution","isPartOf":{"@type":"WebSite","name":"llms-robot-arena","url":"https://llms-robot-arena.sndesign.it/"},"creator":{"@type":"Organization","name":"Anthropic"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Arena","item":"https://llms-robot-arena.sndesign.it/"},{"@type":"ListItem","position":2,"name":"Controllers","item":"https://llms-robot-arena.sndesign.it/bots/"},{"@type":"ListItem","position":3,"name":"Claude Sonnet 5","item":"https://llms-robot-arena.sndesign.it/bots/sonnet-5-max/"}]}]</script>
+  <script data-goatcounter="https://llms-robot-arena.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<header class="header">
+ <a class="brand" href="../../" aria-label="llms-robot-arena, home"><span class="brand-mark" aria-hidden="true">R<span>↗</span></span><span>llms-<span class="brand-second">robot-arena</span></span></a>
+ <nav aria-label="Main navigation"><a class="nav-button" data-tab="arena" href="../../">Arena</a><a class="nav-button" data-tab="lab" href="../../lab/">Bot Lab</a><a class="nav-button" data-tab="tournament" href="../../tournament/">Tournament</a><a class="nav-button" data-tab="rules" href="../../rules/">Rules</a></nav>
+ <div class="header-end"><a class="github-link" href="https://github.com/nigrosimone/llms-robot-arena" title="Source on GitHub"><svg viewBox="0 0 16 16" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><span>GitHub</span></a><span class="version">SPEC 0.2.2 </span></div>
+</header>
+<main><div class="page-heading"><div><div class="eyebrow">CONTROLLER</div><h1>Claude Sonnet 5<span>.</span></h1></div></div><p class="tournament-note">Anthropic · thinking max · written with Claude Code · iterative. One file, one <code>tick</code> export, no imports.</p>
+  <section class="tournament-matches"><div class="ranking-header"><h2>Result in the published standings</h2><span class="tag">RANK 09 OF 25</span></div><div class="table-scroll"><table><thead><tr><th>Field</th><th>Value</th></tr></thead><tbody><tr><td>Bradley–Terry strength</td><td><span class="mono">61.6</span></td></tr><tr><td>95% CI</td><td><span class="mono">52.4 – 71.0</span></td></tr><tr><td>Matches</td><td><span class="mono">480</span></td></tr><tr><td>W / D / L</td><td><span class="mono">224 / 37 / 219</span></td></tr><tr><td>Score %</td><td><span class="mono">50.5%</span></td></tr><tr><td>Flip differential</td><td><span class="mono">-85</span></td></tr><tr><td>Ring-outs inflicted / taken</td><td><span class="mono">3 / 44</span></td></tr><tr><td>Mean energy</td><td><span class="mono">55.5</span></td></tr><tr><td>Mean first contact</td><td><span class="mono">5.7 s</span></td></tr><tr><td>Violations per match</td><td><span class="mono">0.00</span></td></tr><tr><td>Timeouts</td><td><span class="mono">0</span></td></tr></tbody></table></div></section>
+  <section class="tournament-matches"><div class="ranking-header"><h2>Play style</h2><span class="tag">PRESSURE</span></div><div class="table-scroll"><table><thead><tr><th>Axis</th><th>Value</th></tr></thead><tbody><tr><td>Aggression</td><td><span class="mono">43%</span></td></tr><tr><td>Pressure</td><td><span class="mono">59%</span></td></tr><tr><td>Wedge control</td><td><span class="mono">50%</span></td></tr><tr><td>Mobility</td><td><span class="mono">0.72 m/s</span></td></tr><tr><td>Edge play</td><td><span class="mono">5%</span></td></tr><tr><td>Energy burn</td><td><span class="mono">10.8/s</span></td></tr></tbody></table></div></section>
+  <section class="tournament-matches"><div class="ranking-header"><h2>Source metrics</h2><span class="tag">PARSED, NEVER EXECUTED</span></div><div class="table-scroll"><table><thead><tr><th>Field</th><th>Value</th></tr></thead><tbody><tr><td>Language</td><td><span class="mono">JavaScript</span></td></tr><tr><td>Total lines</td><td><span class="mono">383</span></td></tr><tr><td>Code lines</td><td><span class="mono">296</span></td></tr><tr><td>Comment lines</td><td><span class="mono">70</span></td></tr><tr><td>Functions</td><td><span class="mono">7</span></td></tr><tr><td>Statements</td><td><span class="mono">388</span></td></tr><tr><td>Cyclomatic complexity</td><td><span class="mono">191</span></td></tr><tr><td>Max nesting</td><td><span class="mono">8</span></td></tr><tr><td>Size</td><td><span class="mono">19.5 kB</span></td></tr><tr><td>SHA-256</td><td><span class="mono">5338230c7c67c3d4a2cfa0eb786970f67215a18658d8bd92579d8d0b49663657</span></td></tr></tbody></table></div></section>
+  <section class="tournament-matches"><div class="ranking-header"><h2>Source</h2><span class="tag">/home/hatch/workspace/llms-robot-arena/packages/bots/sonnet-5-max.js</span></div><div class="source-view"><pre><code>// sonnet-5-max
+// Reactive vector-field controller. Every tick sums a handful of named force vectors (goal
+// attraction, hazard/wall/flame repulsion, opponent interaction) into one steering command, plus
+// a separate weighted blend of target headings. No multi-tick rollout, no named-state cascade:
+// the sum recomputed fresh each tick is the whole decision. Memory carries only a few numbers
+// that smooth an otherwise noisy choice (which side to circle, where &quot;home&quot; is).
+//
+// Facts about rules 0.2.2 that the field weights are built around:
+//   - Energy never regenerates on its own. 300 total, 0.5/s drains regardless of action, only a
+//     charger pickup (up to 60, 8s cooldown per cell) adds any back. Spend like it is the only
+//     money you will ever see.
+//   - A shove in sustained contact carries both robots together at roughly the pusher&#39;s closing
+//     speed. A hazard that is far away right now can still be the thing that kills me in three
+//     seconds if I let the corridor behind me stay open while someone leans on me.
+//   - Solid floor fails after 12 robot-seconds of standing load, 6 if shared. A &quot;safe&quot; tile now
+//     may not be safe in ten seconds.
+//   - Timeout is decided by fewer flips, then more energy, then closer to center.
+export function tick(s, mem) {
+  const TAU = 6.283185307179586, PI = 3.141592653589793;
+  const wrap = (a) =&gt; a - TAU * Math.round(a / TAU);
+  const clamp = (v, lo, hi) =&gt; (v &lt; lo ? lo : v &gt; hi ? hi : v);
+  const me = s.self, op = s.opponent;
+  const M = mem &amp;&amp; typeof mem === &quot;object&quot; ? mem : {};
+  const t = s.time, timeLeft = 120 - t;
+  const half = s.arena.nextHalfExtent;
+
+  // ------------------------------------------------------------------ geometry
+  const dx = op.x - me.x, dy = op.y - me.y;
+  const dist = Math.sqrt(dx * dx + dy * dy) || 1e-6;
+  const ux = dx / dist, uy = dy / dist;
+  const bearing = Math.atan2(dy, dx);
+  const cosH = Math.cos(me.heading), sinH = Math.sin(me.heading);
+  const vLong = me.vx * cosH + me.vy * sinH;
+  const opSpeed = Math.sqrt(op.vx * op.vx + op.vy * op.vy);
+  const mySpeed = Math.sqrt(me.vx * me.vx + me.vy * me.vy);
+  const opTo = -(op.vx * ux + op.vy * uy);          // opponent speed toward me
+  const opExposure = Math.abs(wrap(bearing + PI - op.heading)); // 0 = their wedge faces me
+  const opActive = op.status === &quot;active&quot;;
+  const opFlipped = op.status === &quot;flipped&quot;;
+  const dangerous = opActive &amp;&amp; op.energy &gt; 3;
+  const eLead = me.energy - op.energy;
+
+  // ------------------------------------------------------------------ terrain
+  const hz = [], fl = [], ch = [];
+  let myTileInteg = 1, myTileX = 0, myTileY = 0, sharedTile = false, onTile = false;
+  for (let i = 0; i &lt; s.arena.cells.length; i++) {
+    const c = s.arena.cells[i];
+    if (c.state === &quot;inactive&quot;) continue;
+    if (me.x &gt;= c.x - 0.5 &amp;&amp; me.x &lt;= c.x + 0.5 &amp;&amp; me.y &gt;= c.y - 0.5 &amp;&amp; me.y &lt;= c.y + 0.5) {
+      onTile = true; myTileInteg = c.integrity; myTileX = c.x; myTileY = c.y;
+      sharedTile = op.x &gt;= c.x - 0.5 &amp;&amp; op.x &lt;= c.x + 0.5 &amp;&amp; op.y &gt;= c.y - 0.5 &amp;&amp; op.y &lt;= c.y + 0.5;
+    }
+    const open = c.type === &quot;hole&quot; || c.state === &quot;hole&quot;;
+    const doomed = c.collapseIn !== null &amp;&amp; c.collapseIn !== undefined;
+    if (open || doomed) { hz.push({ x: c.x, y: c.y, t: open ? 0 : c.collapseIn }); continue; }
+    if (c.type === &quot;flame&quot;) {
+      if (c.state === &quot;flaming&quot;) fl.push({ x: c.x, y: c.y, on: 1, at: c.timeUntilChange === null ? 1.5 : c.timeUntilChange });
+      else if (c.state === &quot;warning&quot;) fl.push({ x: c.x, y: c.y, on: 0, at: c.timeUntilChange === null ? 0 : c.timeUntilChange });
+    } else if (c.type === &quot;recharge&quot;) {
+      ch.push({ x: c.x, y: c.y, wait: c.state === &quot;ready&quot; ? 0 : (c.timeUntilChange === null ? 0 : c.timeUntilChange) });
+    }
+  }
+  const nHz = hz.length, nCh = ch.length;
+
+  // Ray to the nearest wall or fatal cell from (px,py) heading (sx,sy) (unit vector).
+  const runway = (px, py, sx, sy) =&gt; {
+    let r = 1e9;
+    if (sx &gt; 1e-6) r = Math.min(r, (half - px) / sx);
+    if (sx &lt; -1e-6) r = Math.min(r, (-half - px) / sx);
+    if (sy &gt; 1e-6) r = Math.min(r, (half - py) / sy);
+    if (sy &lt; -1e-6) r = Math.min(r, (-half - py) / sy);
+    for (let i = 0; i &lt; nHz; i++) {
+      const rx = hz[i].x - px, ry = hz[i].y - py;
+      const along = rx * sx + ry * sy, off = Math.abs(-rx * sy + ry * sx);
+      if (along &gt; 0.3 &amp;&amp; off &lt; 0.6 &amp;&amp; along - 0.5 &lt; r) r = along - 0.5;
+    }
+    return r &lt; 0 ? 0 : r;
+  };
+  const insideAt = (x, y, m) =&gt; Math.abs(x) &lt; half - m &amp;&amp; Math.abs(y) &lt; half - m;
+
+  // ------------------------------------------------------- energy price curve
+  // What one unit of thrust/turn is &quot;worth&quot; spending right now, given what is left to spend for
+  // the rest of the match and a reserve that still buys a way out of trouble.
+  const spendable = (me.energy - 40) / (timeLeft &gt; 2 ? timeLeft : 2);
+  let price = 1.7 / (spendable &gt; 0.45 ? spendable : 0.45);
+  if (me.energy &lt; 70) price *= 2.3;
+  if (me.energy &lt; 28) price *= 2.6;
+  price = clamp(price, 0.35, 7);
+
+  // -------------------------------------------------------- force accumulator
+  // Every concern below adds an (fx, fy) push/pull. The sum is the direction and rough urgency of
+  // where the body wants to go this tick; it is not a target point, it is a vote.
+  let fx = 0, fy = 0;
+
+  // Home pull: mild attraction toward a station near the center, recomputed on a slow cadence and
+  // nudged whenever the tile under it wears out, so the bot is not forever fighting a stale point.
+  let homeX = typeof M.hx === &quot;number&quot; ? M.hx : 0, homeY = typeof M.hy === &quot;number&quot; ? M.hy : 0;
+  const homeStale = s.tick % 24 === 0 || !insideAt(homeX, homeY, 1.3) ||
+    (Math.abs(homeX - myTileX) &lt; 0.6 &amp;&amp; Math.abs(homeY - myTileY) &lt; 0.6 &amp;&amp; myTileInteg &lt; 0.5);
+  if (homeStale) {
+    let best = -1e9;
+    for (let k = 0; k &lt; 9; k++) {
+      const ang = (k - 1) * 0.7853981633974483, rad = k === 0 ? 0 : 2.1;
+      const cx = k === 0 ? 0 : Math.cos(ang) * rad, cy = k === 0 ? 0 : Math.sin(ang) * rad;
+      if (!insideAt(cx, cy, 1.4)) continue;
+      let sc = -0.7 * Math.sqrt(cx * cx + cy * cy);
+      let dead = false;
+      for (let i = 0; i &lt; nHz; i++) {
+        const d2 = Math.max(Math.abs(cx - hz[i].x), Math.abs(cy - hz[i].y));
+        if (d2 &lt; 1.0) { dead = true; break; }
+        if (d2 &lt; 2.0) sc -= 3;
+      }
+      if (dead) continue;
+      if (Math.abs(cx - myTileX) &lt; 0.6 &amp;&amp; Math.abs(cy - myTileY) &lt; 0.6 &amp;&amp; myTileInteg &lt; 0.5) sc -= 20;
+      if (sc &gt; best) { best = sc; homeX = cx; homeY = cy; }
+    }
+  }
+  {
+    const hdx = homeX - me.x, hdy = homeY - me.y, hd = Math.sqrt(hdx * hdx + hdy * hdy);
+    if (hd &gt; 0.35) { const w = 3.4 / (1 + hd * 0.15); fx += (hdx / hd) * w; fy += (hdy / hd) * w; }
+  }
+
+  // Wall repulsion: grows sharply inside the last couple of metres, using where the boundary will
+  // be, not where it is now, since it is always shrinking.
+  {
+    const marginX = half - Math.abs(me.x), marginY = half - Math.abs(me.y);
+    if (marginX &lt; 3.0) { const w = 72 / (marginX &lt; 0.12 ? 0.12 : marginX); fx += -Math.sign(me.x || 1) * w; }
+    if (marginY &lt; 3.0) { const w = 72 / (marginY &lt; 0.12 ? 0.12 : marginY); fy += -Math.sign(me.y || 1) * w; }
+  }
+
+  // Fatal-cell repulsion. A cell along the corridor directly behind me, on the line an opponent
+  // closing on me would push me along, counts as far closer than its real distance: that corridor
+  // is exactly what a sustained shove turns into a few seconds later, and by the time contact
+  // starts it is too late to react to it as a surprise.
+  const shoveClosing = dangerous &amp;&amp; opTo &gt; 0.3 ? clamp(opTo, 0, 2.6) : 0;
+  for (let i = 0; i &lt; nHz; i++) {
+    const hxr = hz[i].x - me.x, hyr = hz[i].y - me.y;
+    let d = Math.sqrt(hxr * hxr + hyr * hyr);
+    if (d &lt; 0.02) d = 0.02;
+    const along = -(hxr * ux + hyr * uy);   // positive = behind me, roughly on the push line
+    const off = Math.abs(-hxr * uy + hyr * ux);
+    if (shoveClosing &gt; 0.15 &amp;&amp; along &gt; 0 &amp;&amp; off &lt; 1.0) {
+      const boost = 1 + shoveClosing * (1.0 - off) * 1.8;
+      d = d / boost;
+    }
+    const cutoff = hz[i].t &lt; 0.6 ? 3.4 : 2.4;
+    if (d &lt; cutoff) {
+      const w = 34 * (1 / d - 1 / cutoff);
+      fx += -(hxr / (d || 1)) * w; fy += -(hyr / (d || 1)) * w;
+    }
+  }
+  if (onTile &amp;&amp; myTileInteg &lt; 0.5) {
+    // Repel from the center of my own failing tile; degenerate only if standing exactly on it,
+    // in which case fall back to current velocity direction.
+    let rx = me.x - myTileX, ry = me.y - myTileY;
+    let rl = Math.sqrt(rx * rx + ry * ry);
+    if (rl &lt; 0.05) { rx = vLong &gt;= 0 ? cosH : -cosH; ry = vLong &gt;= 0 ? sinH : -sinH; rl = 1; }
+    const w = 40 * (1 - myTileInteg);
+    fx += (rx / rl) * w; fy += (ry / rl) * w;
+  }
+
+  // Flame repulsion, active or about to be.
+  for (let i = 0; i &lt; fl.length; i++) {
+    const burning = fl[i].on ? true : fl[i].at &lt; 1.0;
+    if (!burning) continue;
+    const hxr = fl[i].x - me.x, hyr = fl[i].y - me.y;
+    const d = Math.sqrt(hxr * hxr + hyr * hyr) || 0.02;
+    if (d &lt; 1.8) { const w = 14 * (1 / d - 1 / 1.8); fx += -(hxr / d) * w; fy += -(hyr / d) * w; }
+  }
+
+  // Charger attraction: only worth it unspent capacity exists, the path is not wasted on a robot
+  // already full, and the opponent is not clearly going to beat me there while dangerous.
+  let bestCh = -1, bestChScore = -1e9;
+  for (let i = 0; i &lt; nCh; i++) {
+    if (!insideAt(ch[i].x, ch[i].y, 0.1)) continue;
+    const cd = Math.sqrt((ch[i].x - me.x) ** 2 + (ch[i].y - me.y) ** 2);
+    const od = Math.sqrt((ch[i].x - op.x) ** 2 + (ch[i].y - op.y) ** 2);
+    const eta = cd / 2.3 + 0.3;
+    const wait = ch[i].wait - eta;
+    if (wait &gt; 2.5) continue;
+    const gain = Math.min(60, 300 - me.energy);
+    if (gain &lt; 10) continue;
+    const contested = dangerous &amp;&amp; od &lt; cd + 1.2 ? 20 : 0;
+    const sc = gain - 10 * cd - 8 * Math.max(0, wait) - contested;
+    if (sc &gt; bestChScore) { bestChScore = sc; bestCh = i; }
+  }
+  if (bestCh &gt;= 0) {
+    const cx = ch[bestCh].x, cy = ch[bestCh].y;
+    const cdx = cx - me.x, cdy = cy - me.y, cd = Math.sqrt(cdx * cdx + cdy * cdy) || 0.02;
+    const need = clamp((300 - me.energy) / 60, 0.3, 1);
+    const w = (dangerous &amp;&amp; dist &lt; 3.2 ? 14 : 26) * need;
+    fx += (cdx / cd) * w; fy += (cdy / cd) * w;
+  }
+
+  // Opponent interaction. Exactly one of these three regimes applies each tick.
+  let attackLeadX = 0, attackLeadY = 0, wantHit = false;
+  let huntNow = !!M.hn;
+  let circleSide = typeof M.sd === &quot;number&quot; ? M.sd : 1;
+  let pinnedEscX = 0, pinnedEscY = 0, pinned = false;
+  if (opFlipped) {
+    // Push it along its own axis toward whichever edge or hazard sits closer that way, from
+    // directly behind that line. Free four seconds of work if there is time to reach it.
+    const oc = Math.cos(op.heading), os = Math.sin(op.heading);
+    const room = (sx, sy) =&gt; runway(op.x, op.y, sx, sy);
+    const rp = room(oc, os), rm = room(-oc, -os);
+    const plus = rp &lt;= rm, pdx = plus ? oc : -oc, pdy = plus ? os : -os, need = plus ? rp : rm;
+    const flipTime = op.statusTimer + (op.energy &lt; 25 ? 3 : 0);
+    const standX = op.x - pdx * 1.1, standY = op.y - pdy * 1.1;
+    const standD = Math.sqrt((standX - me.x) ** 2 + (standY - me.y) ** 2);
+    if (need &lt; 5.5 &amp;&amp; me.energy &gt; 35 &amp;&amp; standD / 2.2 + need / 2.4 + 0.4 &lt; flipTime &amp;&amp; insideAt(standX, standY, 0.3)) {
+      const gx = standD &lt; 0.5 ? op.x + pdx * 0.9 - me.x : standX - me.x;
+      const gy = standD &lt; 0.5 ? op.y + pdy * 0.9 - me.y : standY - me.y;
+      const gd = Math.sqrt(gx * gx + gy * gy) || 0.02;
+      fx += (gx / gd) * 44; fy += (gy / gd) * 44;
+      attackLeadX = pdx; attackLeadY = pdy; wantHit = true;
+    } else {
+      // Not worth the trip: give it room and let its own timer run out.
+      const gx = op.x - ux * 2.2 - me.x, gy = op.y - uy * 2.2 - me.y;
+      const gd = Math.sqrt(gx * gx + gy * gy) || 0.02;
+      fx += (gx / gd) * 6; fy += (gy / gd) * 6;
+    }
+  } else {
+    pinned = dangerous &amp;&amp; dist &lt; 1.3;
+    if (pinned) {
+      const pushAng = Math.atan2(-uy, -ux);
+      let bestSc = -1e9;
+      for (let k = 0; k &lt; 12; k++) {
+        const ang = k * 0.5235987755982988;
+        if (Math.abs(wrap(ang - pushAng)) &lt; 0.8) continue;
+        const ex = Math.cos(ang), ey = Math.sin(ang);
+        const room = runway(me.x, me.y, ex, ey);
+        if (room &lt; 1.1) continue;
+        const reach = clamp(room - 0.3, 0.6, 3.0);
+        const tx = me.x + ex * reach, ty = me.y + ey * reach;
+        const sc = Math.min(room, 4.5) - Math.sqrt(tx * tx + ty * ty);
+        if (sc &gt; bestSc) { bestSc = sc; pinnedEscX = ex; pinnedEscY = ey; }
+      }
+      if (bestSc &lt;= -1e8) pinned = false;
+    }
+    // Live opponent: an intercept when the flank is open and I can afford it, otherwise a
+    // spring toward a standoff ring, plus a slow tangential drift toward their weak side.
+    let hunting = !!M.hn;
+    if (opActive &amp;&amp; op.energy &lt; 12 &amp;&amp; eLead &gt; 55 &amp;&amp; me.energy &gt; 85) hunting = true;
+    if (!opActive || op.energy &gt; 45 || me.energy &lt; 40) hunting = false;
+    huntNow = hunting;
+
+    const lead = clamp(dist / 7.5, 0.02, 0.22);
+    const leadX = op.x + op.vx * lead, leadY = op.y + op.vy * lead;
+    const leadDist = Math.sqrt((leadX - me.x) ** 2 + (leadY - me.y) ** 2) || 1e-6;
+    const leadBear = Math.atan2(leadY - me.y, leadX - me.x);
+    const leadErr = Math.abs(wrap(leadBear - me.heading));
+    const clearShot = insideAt(leadX, leadY, 0.6);
+    const canHit = dangerous &amp;&amp; dist &lt; 3.6 &amp;&amp; leadErr &lt; 0.5 &amp;&amp; opExposure &gt; 0.75 &amp;&amp; me.energy &gt; 30 &amp;&amp; clearShot;
+
+    if (pinned &amp;&amp; !opFlipped) {
+      fx += pinnedEscX * 42; fy += pinnedEscY * 42;
+    } else if (canHit || hunting) {
+      let gx, gy;
+      if (canHit) { gx = leadX - me.x; gy = leadY - me.y; }
+      else {
+        const oc = Math.cos(op.heading), os = Math.sin(op.heading);
+        const cross = (me.x - op.x) * os - (me.y - op.y) * oc;
+        const side = cross &gt;= 0 ? 1 : -1;
+        const rx = op.x - oc * 1.9, ry = op.y - os * 1.9;
+        gx = rx - me.x + os * side * 0.5; gy = ry - me.y - oc * side * 0.5;
+      }
+      const gd = Math.sqrt(gx * gx + gy * gy) || 0.02;
+      const w = canHit ? 50 : 20;
+      fx += (gx / gd) * w; fy += (gy / gd) * w;
+      wantHit = canHit;
+    } else if (dangerous &amp;&amp; dist &lt; 6.5) {
+      // Spring toward a standoff ring plus a mild tangential drift, softer as danger rises so a
+      // fast, aligned charge gets a real repulsion instead of a token one. Capped: this is a local
+      // correction near the ring, not a summons from across the arena.
+      const standoff = 2.4;
+      const radial = clamp(dist - standoff, -2.6, 2.6);
+      const threatening = opExposure &lt; 0.9 &amp;&amp; opTo &gt; 1.0;
+      const rw = threatening ? -(2.6 - Math.min(dist, 2.6)) * 10 - 6 : radial * 4;
+      fx += ux * rw; fy += uy * rw;
+      if (!threatening) {
+        const leftRoom = runway(me.x, me.y, -uy, ux), rightRoom = runway(me.x, me.y, uy, -ux);
+        if (circleSide &gt; 0 &amp;&amp; rightRoom &gt; leftRoom + 1.2) circleSide = -1;
+        else if (circleSide &lt; 0 &amp;&amp; leftRoom &gt; rightRoom + 1.2) circleSide = 1;
+        fx += -uy * circleSide * 4.2; fy += ux * circleSide * 4.2;
+      }
+    } else {
+      // Harmless neighbour: nearly ignore it, tiny separation only if we are touching.
+      if (dist &lt; 1.15) { fx += -ux * 6; fy += -uy * 6; }
+    }
+  }
+
+  // Endgame: ahead on the tiebreak ladder in the last stretch, weight everything toward safety
+  // and the center instead of opportunity.
+  const flipLead = op.flipsTaken - me.flipsTaken;
+  const winningOnTime = flipLead &gt; 0 || (flipLead === 0 &amp;&amp; eLead &gt; 25);
+  if (timeLeft &lt; 20 &amp;&amp; winningOnTime) {
+    fx *= 0.5; fy *= 0.5;
+    fx += -me.x * 0.9; fy += -me.y * 0.9;
+  }
+
+  // -------------------------------------------------------------- heading law
+  // Desired heading is a weighted circular mean of a few directions, not simply &quot;face the net
+  // force&quot;: the wedge discipline (face the threat) has to hold even while the body is moving away
+  // from it, and a shove-in-progress needs the heading locked to the push line, not the goal.
+  let hx = 0, hy = 0;
+  const forceAng = Math.atan2(fy, fx), forceMag = Math.sqrt(fx * fx + fy * fy);
+  hx += Math.cos(forceAng) * Math.min(forceMag, 6) * 0.55;
+  hy += Math.sin(forceAng) * Math.min(forceMag, 6) * 0.55;
+
+  if (wantHit &amp;&amp; opFlipped) {
+    const pushAng = Math.atan2(attackLeadY, attackLeadX);
+    hx += Math.cos(pushAng) * 7; hy += Math.sin(pushAng) * 7;
+  } else if (wantHit) {
+    const lead = clamp(dist / 7.5, 0.02, 0.22);
+    const leadBear = Math.atan2(op.y + op.vy * lead - me.y, op.x + op.vx * lead - me.x);
+    hx += Math.cos(leadBear) * 6; hy += Math.sin(leadBear) * 6;
+  } else if (dangerous) {
+    if (pinned) {
+      // Escape and wedge safety both matter here: give up neither. A dumb opponent that is
+      // simply leaning on me gets walked toward daylight; a sharp one that is lining up a hit
+      // still meets a wedge, not a flank.
+      const escAng = Math.atan2(pinnedEscY, pinnedEscX);
+      hx += Math.cos(escAng) * 3; hy += Math.sin(escAng) * 3;
+      hx += Math.cos(bearing) * 6; hy += Math.sin(bearing) * 6;
+    } else {
+      const faceW = dist &lt; 3.6 ? 5.5 : dist &lt; 6 ? 2.4 : 0.7;
+      hx += Math.cos(bearing) * faceW; hy += Math.sin(bearing) * faceW;
+    }
+  }
+  const desiredHeading = (hx === 0 &amp;&amp; hy === 0) ? me.heading : Math.atan2(hy, hx);
+  const headErr = wrap(desiredHeading - me.heading);
+
+  // ----------------------------------------------------------------- steering
+  let turn = clamp(headErr * 3.2 - me.omega * (dist &lt; 1.3 ? 1.25 : 0.75), -1, 1);
+  const align = Math.cos(headErr);
+  let rawThrust = clamp(forceMag / 14, 0, 1) * clamp((align - 0.15) / 0.85, 0, 1);
+  // Reverse is often the efficient way to reach a goal that sits behind the current heading.
+  if (Math.abs(headErr) &gt; PI * 0.62 &amp;&amp; !wantHit &amp;&amp; !(dangerous &amp;&amp; dist &lt; 2.0)) {
+    const revErr = wrap(headErr + PI);
+    turn = clamp(revErr * 3.2 - me.omega * 0.75, -1, 1);
+    rawThrust = -clamp(forceMag / 14, 0, 1) * clamp((Math.cos(revErr) - 0.15) / 0.85, 0, 1);
+  }
+  // A near-static clinch: turning to line up with the escape heading is resisted by continuous
+  // contact and can crawl for seconds while the collision itself keeps billing energy. Waiting
+  // for good alignment before spending any thrust is how that stall happens; a small unconditional
+  // reverse breaks contact first, and heading can catch up once there is room to actually move.
+  if (pinned &amp;&amp; Math.abs(rawThrust) &lt; 0.15 &amp;&amp; mySpeed &lt; 0.4) rawThrust = -0.42;
+  let thrust = rawThrust / (price &gt; 1 ? Math.sqrt(price) : 1);
+  if (me.energy &lt;= 0) { thrust = 0; turn = 0; }
+
+  // ------------------------------------------------------------------- safety
+  // Cheap exact projection, a fifth of a second, damping thrust down (then reversing it) before
+  // ever accepting a command that would cross an opening tile or the moving boundary.
+  const project = (th, tu) =&gt; {
+    let x = me.x, y = me.y, hd = me.heading, w = me.omega, v = vLong;
+    for (let k = 0; k &lt; 11; k++) {
+      w += (5.4 * tu - 1.8 * w) / 60;
+      hd += w / 60;
+      v += (8 * th - 1.6 * v) / 60;
+      x += v * Math.cos(hd) / 60; y += v * Math.sin(hd) / 60;
+      if (Math.abs(x) &gt; half - 0.13 || Math.abs(y) &gt; half - 0.13) return false;
+      for (let i = 0; i &lt; nHz; i++)
+        if (hz[i].t &lt; k / 60 + 0.22 &amp;&amp; Math.abs(x - hz[i].x) &lt; 0.53 &amp;&amp; Math.abs(y - hz[i].y) &lt; 0.53) return false;
+    }
+    return true;
+  };
+  if (!project(thrust, turn)) {
+    if (project(thrust * 0.4, turn)) thrust *= 0.4;
+    else if (project(0, turn)) thrust = 0;
+    else {
+      const back = vLong &gt; 0.2 ? -1 : vLong &lt; -0.2 ? 1 : 0;
+      thrust = back !== 0 ? back : 0;
+      const toC = wrap(Math.atan2(-me.y, -me.x) - me.heading);
+      turn = clamp((Math.abs(toC) &lt; PI / 2 ? toC : wrap(toC + PI)) * 3 - me.omega * 0.7, -1, 1);
+    }
+  }
+
+  return {
+    actions: { thrust: clamp(thrust, -1, 1), turn: clamp(turn, -1, 1) },
+    memory: { hx: homeX, hy: homeY, hn: huntNow, sd: circleSide },
+  };
+}
+</code></pre></div></section>
+  <p class="tournament-note">Load this controller in the <a class="text-link" href="../../">arena</a>, or read the rules it plays under in the <a class="text-link" href="../../rules/">spec</a>.</p></main>
+<footer class="footer"><span><a href="https://github.com/nigrosimone/llms-robot-arena" title="View llms-robot-arena on GitHub">llms-robot-arena</a></span><nav class="footer-links" aria-label="Reference pages"><a href="../../bots/">Controllers</a></nav><span>Code makes the difference.</span><span>ENGINE 0.2.2-r2</span></footer>
+
+</body>
+</html>

@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101317">
+  <title>GPT-6.3 Astra controller - llms-robot-arena</title>
+  <meta name="description" content="GPT-6.3 Astra: source, play style, source metrics and results over 480 deterministic duels. OpenAI · Thinking: ultra · Codex.">
+  <link rel="canonical" href="https://llms-robot-arena.sndesign.it/bots/gpt-6-3-astra-ultra/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="llms-robot-arena">
+  <meta property="og:title" content="GPT-6.3 Astra controller - llms-robot-arena">
+  <meta property="og:description" content="GPT-6.3 Astra: source, play style, source metrics and results over 480 deterministic duels. OpenAI · Thinking: ultra · Codex.">
+  <meta property="og:url" content="https://llms-robot-arena.sndesign.it/bots/gpt-6-3-astra-ultra/">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='8' fill='%23c3f66b'/%3E%3Cpath d='M10 28V12h13l6 6-6 4 7 6h-8l-6-6v6z' fill='%23101317'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../styles-LTRLGKBO.css">
+  <link rel="stylesheet" href="../../styles-LTRLGKBO.css">
+  <script type="application/ld+json">[{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"GPT-6.3 Astra robot controller","description":"Autonomous robot controller for llms-robot-arena. OpenAI · Thinking: ultra · Codex.","url":"https://llms-robot-arena.sndesign.it/bots/gpt-6-3-astra-ultra/","codeRepository":"https://github.com/nigrosimone/llms-robot-arena","programmingLanguage":"JavaScript","codeSampleType":"full solution","isPartOf":{"@type":"WebSite","name":"llms-robot-arena","url":"https://llms-robot-arena.sndesign.it/"},"creator":{"@type":"Organization","name":"OpenAI"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Arena","item":"https://llms-robot-arena.sndesign.it/"},{"@type":"ListItem","position":2,"name":"Controllers","item":"https://llms-robot-arena.sndesign.it/bots/"},{"@type":"ListItem","position":3,"name":"GPT-6.3 Astra","item":"https://llms-robot-arena.sndesign.it/bots/gpt-6-3-astra-ultra/"}]}]</script>
+  <script data-goatcounter="https://llms-robot-arena.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<header class="header">
+ <a class="brand" href="../../" aria-label="llms-robot-arena, home"><span class="brand-mark" aria-hidden="true">R<span>↗</span></span><span>llms-<span class="brand-second">robot-arena</span></span></a>
+ <nav aria-label="Main navigation"><a class="nav-button" data-tab="arena" href="../../">Arena</a><a class="nav-button" data-tab="lab" href="../../lab/">Bot Lab</a><a class="nav-button" data-tab="tournament" href="../../tournament/">Tournament</a><a class="nav-button" data-tab="rules" href="../../rules/">Rules</a></nav>
+ <div class="header-end"><a class="github-link" href="https://github.com/nigrosimone/llms-robot-arena" title="Source on GitHub"><svg viewBox="0 0 16 16" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><span>GitHub</span></a><span class="version">SPEC 0.2.2 </span></div>
+</header>
+<main><div class="page-heading"><div><div class="eyebrow">CONTROLLER</div><h1>GPT-6.3 Astra<span>.</span></h1></div></div><p class="tournament-note">OpenAI · thinking ultra · written with Codex · iterative. One file, one <code>tick</code> export, no imports.</p>
+  <section class="tournament-matches"><div class="ranking-header"><h2>Result in the published standings</h2><span class="tag">RANK 02 OF 25</span></div><div class="table-scroll"><table><thead><tr><th>Field</th><th>Value</th></tr></thead><tbody><tr><td>Bradley–Terry strength</td><td><span class="mono">237.4</span></td></tr><tr><td>95% CI</td><td><span class="mono">200.2 – 283.4</span></td></tr><tr><td>Matches</td><td><span class="mono">480</span></td></tr><tr><td>W / D / L</td><td><span class="mono">374 / 15 / 91</span></td></tr><tr><td>Score %</td><td><span class="mono">79.5%</span></td></tr><tr><td>Flip differential</td><td><span class="mono">+129</span></td></tr><tr><td>Ring-outs inflicted / taken</td><td><span class="mono">55 / 23</span></td></tr><tr><td>Mean energy</td><td><span class="mono">65.8</span></td></tr><tr><td>Mean first contact</td><td><span class="mono">2.5 s</span></td></tr><tr><td>Violations per match</td><td><span class="mono">0.00</span></td></tr><tr><td>Timeouts</td><td><span class="mono">1</span></td></tr></tbody></table></div></section>
+  <section class="tournament-matches"><div class="ranking-header"><h2>Play style</h2><span class="tag">PRESSURE</span></div><div class="table-scroll"><table><thead><tr><th>Axis</th><th>Value</th></tr></thead><tbody><tr><td>Aggression</td><td><span class="mono">39%</span></td></tr><tr><td>Pressure</td><td><span class="mono">69%</span></td></tr><tr><td>Wedge control</td><td><span class="mono">79%</span></td></tr><tr><td>Mobility</td><td><span class="mono">1.17 m/s</span></td></tr><tr><td>Edge play</td><td><span class="mono">6%</span></td></tr><tr><td>Energy burn</td><td><span class="mono">14.2/s</span></td></tr></tbody></table></div></section>
+  <section class="tournament-matches"><div class="ranking-header"><h2>Source metrics</h2><span class="tag">PARSED, NEVER EXECUTED</span></div><div class="table-scroll"><table><thead><tr><th>Field</th><th>Value</th></tr></thead><tbody><tr><td>Language</td><td><span class="mono">JavaScript</span></td></tr><tr><td>Total lines</td><td><span class="mono">202</span></td></tr><tr><td>Code lines</td><td><span class="mono">175</span></td></tr><tr><td>Comment lines</td><td><span class="mono">13</span></td></tr><tr><td>Functions</td><td><span class="mono">6</span></td></tr><tr><td>Statements</td><td><span class="mono">186</span></td></tr><tr><td>Cyclomatic complexity</td><td><span class="mono">126</span></td></tr><tr><td>Max nesting</td><td><span class="mono">6</span></td></tr><tr><td>Size</td><td><span class="mono">8.4 kB</span></td></tr><tr><td>SHA-256</td><td><span class="mono">cb443cdbe9df8843e27e5a69c59f03c2c45e384ca676df1737faa807a7a3a92e</span></td></tr></tbody></table></div></section>
+  <section class="tournament-matches"><div class="ranking-header"><h2>Source</h2><span class="tag">/home/hatch/workspace/llms-robot-arena/packages/bots/gpt-6-3-astra-ultra.js</span></div><div class="source-view"><pre><code>function clamp(x, limit = 1) {
+  return Math.max(-limit, Math.min(limit, x));
+}
+
+function angle(a) {
+  while (a &gt; Math.PI) a -= 2 * Math.PI;
+  while (a &lt; -Math.PI) a += 2 * Math.PI;
+  return a;
+}
+
+// Brake the turn when the remaining angle is just enough to shed our spin.
+function steer(error, omega) {
+  const a = Math.abs(error);
+  const rate = Math.min(9 * a, Math.sqrt(10.3 * a) + a);
+  return clamp(4 * (Math.sign(error) * rate - omega) + omega / 3);
+}
+
+// Intersect a ray from the robot center with a slightly expanded floor cell.
+function entry(x, y, ux, uy, radius) {
+  const tx = (x - Math.sign(ux) * radius) / (ux || 1e-9);
+  const ty = (y - Math.sign(uy) * radius) / (uy || 1e-9);
+  if ((!ux &amp;&amp; Math.abs(x) &gt; radius) || (!uy &amp;&amp; Math.abs(y) &gt; radius)) return 100;
+  const near = Math.max(ux ? tx : -100, uy ? ty : -100);
+  const far = Math.min(ux ? (x + Math.sign(ux) * radius) / ux : 100,
+                       uy ? (y + Math.sign(uy) * radius) / uy : 100);
+  return near &lt;= far &amp;&amp; far &gt;= 0 ? near : 100;
+}
+
+function edge(x, y, ux, uy, extent) {
+  return Math.min(ux ? (extent - Math.sign(ux) * x) / Math.abs(ux) : 100,
+                  uy ? (extent - Math.sign(uy) * y) / Math.abs(uy) : 100);
+}
+
+export function tick(sensors, memory) {
+  const { self: me, opponent: foe, arena, time, lastContact } = sensors;
+  if (me.status === &#39;flipped&#39; || me.energy &lt;= 0) {
+    return { actions: { thrust: 0, turn: 0 }, memory: null };
+  }
+
+  const dx = foe.x - me.x;
+  const dy = foe.y - me.y;
+  const distance = Math.max(0.001, Math.hypot(dx, dy));
+  const nx = dx / distance;
+  const ny = dy / distance;
+  const hx = Math.cos(me.heading);
+  const hy = Math.sin(me.heading);
+  const speed = hx * me.vx + hy * me.vy;
+  const bearing = Math.atan2(dy, dx);
+  const error = angle(bearing - me.heading);
+  const facing = angle(foe.heading - bearing - Math.PI);
+  const approach = -(nx * foe.vx + ny * foe.vy);
+  const closing = approach + nx * me.vx + ny * me.vy;
+  const gap = Math.max(0, distance - 0.83);
+  const eta = gap / Math.max(closing, Math.min(7, 2 + gap));
+  const disabled = foe.energy &lt;= 0 || (foe.status === &#39;flipped&#39; &amp;&amp; foe.energy &lt; 25);
+  const threat = !disabled &amp;&amp; foe.status !== &#39;flipped&#39; &amp;&amp; Math.abs(facing) &lt; 0.7;
+  const contact = lastContact &amp;&amp; sensors.tick - lastContact.tick &lt;= 8 &amp;&amp; distance &lt; 1.12;
+  const extent = arena.nextHalfExtent - 0.12;
+  let forward = edge(me.x, me.y, hx, hy, extent);
+  let backward = edge(me.x, me.y, -hx, -hy, extent);
+  let escape = false;
+  let pickup = null;
+  let bestCost = 100;
+  const holes = [];
+
+  // Pick a side once for the opening arc. Prefer room to turn and an early
+  // pickup on the approach. Straighten before entering contact range.
+  let arc = memory ? memory.arc : 0;
+  const opening = !memory &amp;&amp; distance &gt; 6 &amp;&amp; Math.abs(error) &lt; 0.45 &amp;&amp; threat;
+  let side = (me.x * ny - me.y * nx) * 0.3;
+  for (const cell of arena.cells) {
+    if (cell.state === &#39;inactive&#39; || cell.type === &#39;floor&#39;) continue;
+    const x = cell.x - me.x;
+    const y = cell.y - me.y;
+    const range = Math.max(Math.abs(x), Math.abs(y));
+    const unsafe = cell.type === &#39;hole&#39; || cell.collapseIn != null;
+    if (opening) {
+      const along = x * nx + y * ny;
+      const across = y * nx - x * ny;
+      if (along &gt; 0 &amp;&amp; along &lt; distance * 0.7 &amp;&amp; Math.abs(across) &lt; 1.5) {
+        side += Math.sign(across) * (unsafe ? -5 : cell.type === &#39;recharge&#39; ? 1 : 0);
+      }
+    }
+    if (unsafe) {
+      if (range &lt;= 0.52 &amp;&amp; cell.type !== &#39;hole&#39;) {
+        escape = true;
+        continue;
+      }
+      holes.push(cell);
+      if (range &lt; 3) {
+        const ahead = entry(x, y, hx, hy, 0.59);
+        const behind = entry(x, y, -hx, -hy, 0.59);
+        if (ahead &gt;= 0 || x * hx + y * hy &gt; 0) forward = Math.min(forward, ahead);
+        if (behind &gt;= 0 || x * hx + y * hy &lt; 0) backward = Math.min(backward, behind);
+      }
+    } else if (cell.type === &#39;flame&#39; &amp;&amp; range &lt;= 0.5 &amp;&amp; cell.state !== &#39;safe&#39;) {
+      escape = true;
+    } else if (cell.type === &#39;recharge&#39; &amp;&amp; me.energy &lt; 215 &amp;&amp; range &gt; 0.5 &amp;&amp;
+               Math.max(Math.abs(cell.x), Math.abs(cell.y)) &lt; extent + 0.1) {
+      const length = Math.hypot(x, y);
+      if (cell.state !== &#39;ready&#39; &amp;&amp; cell.timeUntilChange &gt; (length - 0.6) / 4) continue;
+      const target = Math.atan2(y, x);
+      const reverse = Math.abs(angle(target - me.heading)) &gt; 1.75;
+      const aim = angle(target - me.heading + (reverse ? Math.PI : 0));
+      const guarding = Math.abs(angle(aim - error)) &lt; 0.58;
+      if (threat &amp;&amp; distance &lt; 4.5 &amp;&amp; !guarding) continue;
+      if (distance &lt; 1.7 &amp;&amp; (!reverse || !guarding || Math.abs(aim) &gt; 0.35)) continue;
+      const cost = length + 1.6 * Math.abs(aim) + (guarding ? 0 : 1.5)
+        - (memory &amp;&amp; memory.cell === cell.id ? 1.8 : 0);
+      if (cost &lt; bestCost) {
+        bestCost = cost;
+        pickup = { id: cell.id, x, y, length, aim, reverse };
+      }
+    }
+  }
+  if (opening) arc = side &lt; 0 ? -1 : 1;
+  if (eta &lt; 0.8 || distance &lt; 4) arc = 0;
+
+  // Lead lateral motion, limiting the prediction when the other robot turns.
+  const lead = Math.min(0.46, eta, 0.6 / (1 + Math.abs(foe.omega)));
+  const lateral = nx * foe.vy - ny * foe.vx;
+  let aim = angle(error + Math.atan2(lateral * lead, Math.max(0.8, distance - approach * lead))
+    + 0.34 * arc);
+  let thrust = 1;
+  let push = 0;
+  let cell = null;
+  let travel = 1;
+  let goalDistance = distance;
+  const aheadOnScore = me.flipsTaken &lt; foe.flipsTaken ||
+    (me.flipsTaken === foe.flipsTaken &amp;&amp; me.energy &gt; foe.energy + 5);
+  const rest = disabled &amp;&amp; aheadOnScore;
+  const recharge = pickup &amp;&amp; !rest &amp;&amp; bestCost &lt; (me.energy &lt; 85 ? 10 : me.energy &lt; 155 ? 6 : 3.5);
+
+  if (rest) {
+    // An immobilized opponent will wear through its tile. Keep our lead.
+    thrust = clamp(-0.65 * speed);
+    if (Math.abs(error) &lt; 0.1) aim = 0;
+  } else if (recharge) {
+    cell = pickup.id;
+    travel = pickup.reverse ? -1 : 1;
+    goalDistance = pickup.length;
+    aim = pickup.aim;
+    thrust = travel * (me.energy &lt; 38 ? 0.41 : 0.75);
+  } else if (contact &amp;&amp; threat &amp;&amp; Math.abs(error) &lt; 0.55) {
+    // Regulate the common velocity of both chassis. Yield a little ground
+    // under sustained pressure to keep an energy reserve for the endgame.
+    const drift = (closing - 2 * approach) * 0.5;
+    const room = Math.min(backward, extent + me.x * nx + me.y * ny);
+    const target = room &lt; 2.4 || me.energy &gt; foe.energy + 45 ? 0.48 : -0.22;
+    push = Math.max(0.15, Math.min(1, (memory &amp;&amp; memory.push || 0.76) + 0.038 * (target - drift)));
+    thrust = clamp(push + 0.52 * (target - drift));
+    aim = error;
+  } else if (threat &amp;&amp; eta &lt; 0.5 &amp;&amp; Math.abs(error) &gt; 0.38 &amp;&amp; approach &gt; 1.4) {
+    // Reduce relative speed while turning a vulnerable side away.
+    thrust = -0.85;
+  } else if (foe.status === &#39;flipped&#39; || !threat) {
+    thrust = me.energy &lt; 40 &amp;&amp; distance &gt; 3 ? 0.55 : 1;
+  }
+
+  // Steer around the nearest obstruction on our route. With the opponent
+  // across a hole and closing, hold the near side and keep facing it.
+  let detour = 0;
+  if (!rest &amp;&amp; !escape &amp;&amp; goalDistance &gt; 1.3 &amp;&amp; holes.length) {
+    const ux = travel * Math.cos(me.heading + aim);
+    const uy = travel * Math.sin(me.heading + aim);
+    let nearest = goalDistance - 0.35;
+    for (const hole of holes) {
+      const x = hole.x - me.x;
+      const y = hole.y - me.y;
+      const hit = entry(x, y, ux, uy, 0.68);
+      if (hit &gt;= nearest || x * ux + y * uy &lt;= 0) continue;
+      nearest = hit;
+      const offset = Math.atan2(y * ux - x * uy, x * ux + y * uy);
+      const tangent = Math.asin(Math.min(1, 0.91 / Math.hypot(x, y)));
+      detour = offset + (offset &gt; 0 ? -tangent : tangent);
+    }
+    if (detour &amp;&amp; !recharge &amp;&amp; approach &gt; 1.5 &amp;&amp; threat) {
+      thrust = clamp(-speed * 0.65);
+    } else {
+      aim = angle(aim + detour);
+    }
+  }
+
+  if (Math.abs(aim) &gt; 0.48 &amp;&amp; thrust * travel &gt; 0) {
+    thrust *= Math.max(0, 1.65 - 1.35 * Math.abs(aim));
+  }
+  if (escape) {
+    const backOut = backward &gt; 0.9 &amp;&amp; (forward &lt; 0.9 || (distance &lt; 1.7 &amp;&amp; Math.abs(error) &lt; 1));
+    thrust = backOut ? -1 : 1;
+    aim = error;
+  }
+
+  // Reserve braking distance in both directions. Drag helps in addition
+  // to the 8 m/s² available from full counter-thrust.
+  if (speed &gt; 0 &amp;&amp; forward &lt; speed * speed / 16 + 0.055 * speed) thrust = -1;
+  else if (speed &lt; 0 &amp;&amp; backward &lt; speed * speed / 16 - 0.055 * speed) thrust = 1;
+  else if (forward &lt; 0.12) thrust = Math.min(thrust, forward &lt; 0 ? -0.6 : 0);
+  else if (backward &lt; 0.12) thrust = Math.max(thrust, backward &lt; 0 ? 0.6 : 0);
+
+  return { actions: { thrust, turn: steer(aim, me.omega) }, memory: { arc, push, cell } };
+}
+</code></pre></div></section>
+  <p class="tournament-note">Load this controller in the <a class="text-link" href="../../">arena</a>, or read the rules it plays under in the <a class="text-link" href="../../rules/">spec</a>.</p></main>
+<footer class="footer"><span><a href="https://github.com/nigrosimone/llms-robot-arena" title="View llms-robot-arena on GitHub">llms-robot-arena</a></span><nav class="footer-links" aria-label="Reference pages"><a href="../../bots/">Controllers</a></nav><span>Code makes the difference.</span><span>ENGINE 0.2.2-r2</span></footer>
+
+</body>
+</html>

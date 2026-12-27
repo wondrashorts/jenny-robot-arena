@@ -1,0 +1,644 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101317">
+  <title>GPT-5.6 Sol controller - llms-robot-arena</title>
+  <meta name="description" content="GPT-5.6 Sol: source, play style, source metrics and results over 480 deterministic duels. OpenAI · Thinking: ultra · Codex.">
+  <link rel="canonical" href="https://llms-robot-arena.sndesign.it/bots/gpt-5-6-sol-ultra/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="llms-robot-arena">
+  <meta property="og:title" content="GPT-5.6 Sol controller - llms-robot-arena">
+  <meta property="og:description" content="GPT-5.6 Sol: source, play style, source metrics and results over 480 deterministic duels. OpenAI · Thinking: ultra · Codex.">
+  <meta property="og:url" content="https://llms-robot-arena.sndesign.it/bots/gpt-5-6-sol-ultra/">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='8' fill='%23c3f66b'/%3E%3Cpath d='M10 28V12h13l6 6-6 4 7 6h-8l-6-6v6z' fill='%23101317'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../styles-LTRLGKBO.css">
+  <link rel="stylesheet" href="../../styles-LTRLGKBO.css">
+  <script type="application/ld+json">[{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"GPT-5.6 Sol robot controller","description":"Autonomous robot controller for llms-robot-arena. OpenAI · Thinking: ultra · Codex.","url":"https://llms-robot-arena.sndesign.it/bots/gpt-5-6-sol-ultra/","codeRepository":"https://github.com/nigrosimone/llms-robot-arena","programmingLanguage":"JavaScript","codeSampleType":"full solution","isPartOf":{"@type":"WebSite","name":"llms-robot-arena","url":"https://llms-robot-arena.sndesign.it/"},"creator":{"@type":"Organization","name":"OpenAI"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Arena","item":"https://llms-robot-arena.sndesign.it/"},{"@type":"ListItem","position":2,"name":"Controllers","item":"https://llms-robot-arena.sndesign.it/bots/"},{"@type":"ListItem","position":3,"name":"GPT-5.6 Sol","item":"https://llms-robot-arena.sndesign.it/bots/gpt-5-6-sol-ultra/"}]}]</script>
+  <script data-goatcounter="https://llms-robot-arena.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<header class="header">
+ <a class="brand" href="../../" aria-label="llms-robot-arena, home"><span class="brand-mark" aria-hidden="true">R<span>↗</span></span><span>llms-<span class="brand-second">robot-arena</span></span></a>
+ <nav aria-label="Main navigation"><a class="nav-button" data-tab="arena" href="../../">Arena</a><a class="nav-button" data-tab="lab" href="../../lab/">Bot Lab</a><a class="nav-button" data-tab="tournament" href="../../tournament/">Tournament</a><a class="nav-button" data-tab="rules" href="../../rules/">Rules</a></nav>
+ <div class="header-end"><a class="github-link" href="https://github.com/nigrosimone/llms-robot-arena" title="Source on GitHub"><svg viewBox="0 0 16 16" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><span>GitHub</span></a><span class="version">SPEC 0.2.2 </span></div>
+</header>
+<main><div class="page-heading"><div><div class="eyebrow">CONTROLLER</div><h1>GPT-5.6 Sol<span>.</span></h1></div></div><p class="tournament-note">OpenAI · thinking ultra · written with Codex · iterative. One file, one <code>tick</code> export, no imports.</p>
+  <section class="tournament-matches"><div class="ranking-header"><h2>Result in the published standings</h2><span class="tag">RANK 21 OF 25</span></div><div class="table-scroll"><table><thead><tr><th>Field</th><th>Value</th></tr></thead><tbody><tr><td>Bradley–Terry strength</td><td><span class="mono">39.1</span></td></tr><tr><td>95% CI</td><td><span class="mono">33.3 – 45.5</span></td></tr><tr><td>Matches</td><td><span class="mono">480</span></td></tr><tr><td>W / D / L</td><td><span class="mono">167 / 45 / 268</span></td></tr><tr><td>Score %</td><td><span class="mono">39.5%</span></td></tr><tr><td>Flip differential</td><td><span class="mono">-86</span></td></tr><tr><td>Ring-outs inflicted / taken</td><td><span class="mono">38 / 46</span></td></tr><tr><td>Mean energy</td><td><span class="mono">49.8</span></td></tr><tr><td>Mean first contact</td><td><span class="mono">6.3 s</span></td></tr><tr><td>Violations per match</td><td><span class="mono">0.00</span></td></tr><tr><td>Timeouts</td><td><span class="mono">1</span></td></tr></tbody></table></div></section>
+  <section class="tournament-matches"><div class="ranking-header"><h2>Play style</h2><span class="tag">PRESSURE</span></div><div class="table-scroll"><table><thead><tr><th>Axis</th><th>Value</th></tr></thead><tbody><tr><td>Aggression</td><td><span class="mono">46%</span></td></tr><tr><td>Pressure</td><td><span class="mono">65%</span></td></tr><tr><td>Wedge control</td><td><span class="mono">61%</span></td></tr><tr><td>Mobility</td><td><span class="mono">0.93 m/s</span></td></tr><tr><td>Edge play</td><td><span class="mono">8%</span></td></tr><tr><td>Energy burn</td><td><span class="mono">12.1/s</span></td></tr></tbody></table></div></section>
+  <section class="tournament-matches"><div class="ranking-header"><h2>Source metrics</h2><span class="tag">PARSED, NEVER EXECUTED</span></div><div class="table-scroll"><table><thead><tr><th>Field</th><th>Value</th></tr></thead><tbody><tr><td>Language</td><td><span class="mono">JavaScript</span></td></tr><tr><td>Total lines</td><td><span class="mono">609</span></td></tr><tr><td>Code lines</td><td><span class="mono">564</span></td></tr><tr><td>Comment lines</td><td><span class="mono">0</span></td></tr><tr><td>Functions</td><td><span class="mono">10</span></td></tr><tr><td>Statements</td><td><span class="mono">500</span></td></tr><tr><td>Cyclomatic complexity</td><td><span class="mono">201</span></td></tr><tr><td>Max nesting</td><td><span class="mono">10</span></td></tr><tr><td>Size</td><td><span class="mono">19.9 kB</span></td></tr><tr><td>SHA-256</td><td><span class="mono">afe655e7daadd9465c6d7a5ea204dbfcaa0455ee0fa181766c59b3c324278b9a</span></td></tr></tbody></table></div></section>
+  <section class="tournament-matches"><div class="ranking-header"><h2>Source</h2><span class="tag">/home/hatch/workspace/llms-robot-arena/packages/bots/gpt-5-6-sol-ultra.js</span></div><div class="source-view"><pre><code>export function tick(s, memory) {
+  const PI = Math.PI;
+  const TAU = 2 * PI;
+  const me = s.self;
+  const foe = s.opponent;
+  const cells = s.arena.cells;
+  const half = s.arena.nextHalfExtent;
+
+  function clamp(value, low, high) {
+    return value &lt; low ? low : value &gt; high ? high : value;
+  }
+
+  function wrap(angle) {
+    while (angle &gt; PI) angle -= TAU;
+    while (angle &lt; -PI) angle += TAU;
+    return angle;
+  }
+
+  function distanceSquared(ax, ay, bx, by) {
+    const dx = bx - ax;
+    const dy = by - ay;
+    return dx * dx + dy * dy;
+  }
+
+  function segmentPointDistanceSquared(x0, y0, x1, y1, px, py) {
+    const dx = x1 - x0;
+    const dy = y1 - y0;
+    const lengthSquared = dx * dx + dy * dy;
+    if (lengthSquared &lt; 1e-9) return distanceSquared(x0, y0, px, py);
+    const t = clamp(((px - x0) * dx + (py - y0) * dy) / lengthSquared, 0, 1);
+    const qx = x0 + t * dx - px;
+    const qy = y0 + t * dy - py;
+    return qx * qx + qy * qy;
+  }
+
+  function segmentHitsSquare(x0, y0, x1, y1, cx, cy, squareHalf) {
+    const dx = x1 - x0;
+    const dy = y1 - y0;
+    const minX = cx - squareHalf;
+    const maxX = cx + squareHalf;
+    const minY = cy - squareHalf;
+    const maxY = cy + squareHalf;
+    let enter = 0;
+    let leave = 1;
+
+    if (Math.abs(dx) &lt; 1e-9) {
+      if (x0 &lt; minX || x0 &gt; maxX) return false;
+    } else {
+      let a = (minX - x0) / dx;
+      let b = (maxX - x0) / dx;
+      if (a &gt; b) {
+        const t = a;
+        a = b;
+        b = t;
+      }
+      if (a &gt; enter) enter = a;
+      if (b &lt; leave) leave = b;
+      if (enter &gt; leave) return false;
+    }
+
+    if (Math.abs(dy) &lt; 1e-9) {
+      if (y0 &lt; minY || y0 &gt; maxY) return false;
+    } else {
+      let a = (minY - y0) / dy;
+      let b = (maxY - y0) / dy;
+      if (a &gt; b) {
+        const t = a;
+        a = b;
+        b = t;
+      }
+      if (a &gt; enter) enter = a;
+      if (b &lt; leave) leave = b;
+      if (enter &gt; leave) return false;
+    }
+
+    return true;
+  }
+
+  function pointSquareClearanceSquared(x, y, cell) {
+    const h = cell.size * 0.5;
+    const dx = Math.max(0, Math.abs(x - cell.x) - h);
+    const dy = Math.max(0, Math.abs(y - cell.y) - h);
+    return dx * dx + dy * dy;
+  }
+
+  function cellDanger(cell, horizon) {
+    if (cell.state === &#39;inactive&#39;) return 0;
+    if (cell.type === &#39;hole&#39; || cell.state === &#39;hole&#39;) return 4;
+    if (cell.type === &#39;collapse&#39;) return 4;
+    if (cell.collapseIn !== null &amp;&amp; cell.collapseIn &lt;= horizon + 0.75) return 4;
+    if (cell.type === &#39;flame&#39;) {
+      if (cell.state === &#39;flaming&#39;) return 3;
+      if (cell.state === &#39;warning&#39;) return 2.6;
+      if (
+        cell.state === &#39;safe&#39; &amp;&amp;
+        cell.timeUntilChange !== null &amp;&amp;
+        cell.timeUntilChange &lt;= horizon + 0.25
+      ) {
+        return 1.8;
+      }
+    }
+    if (cell.integrity &lt; 0.08) return 1.2;
+    return 0;
+  }
+
+  function routePenalty(x0, y0, x1, y1, horizon) {
+    let penalty = 0;
+    for (let i = 0; i &lt; riskCells.length; i += 1) {
+      const cell = riskCells[i];
+      const danger = cellDanger(cell, horizon);
+      if (danger === 0) continue;
+      const margin = danger &gt;= 4 ? 0.17 : danger &gt;= 1.8 ? 0.11 : 0.06;
+      const hit = segmentHitsSquare(
+        x0,
+        y0,
+        x1,
+        y1,
+        cell.x,
+        cell.y,
+        cell.size * 0.5 + margin,
+      );
+      const clearanceSquared = pointSquareClearanceSquared(x1, y1, cell);
+      if (danger &gt;= 4) {
+        if (hit) penalty += 6000;
+        if (clearanceSquared &lt; 1.21) penalty += (1.1 - Math.sqrt(clearanceSquared)) * 32;
+      } else if (danger &gt;= 1.8) {
+        if (hit) penalty += 220;
+        if (clearanceSquared &lt; 0.81) penalty += (0.9 - Math.sqrt(clearanceSquared)) * 18;
+      } else {
+        if (hit) penalty += 24;
+        if (clearanceSquared &lt; 0.4225) penalty += (0.65 - Math.sqrt(clearanceSquared)) * 8;
+      }
+    }
+    return penalty;
+  }
+
+  const riskCells = [];
+  for (let i = 0; i &lt; cells.length; i += 1) {
+    const cell = cells[i];
+    if (
+      cell.state !== &#39;inactive&#39; &amp;&amp;
+      (cell.type === &#39;hole&#39; ||
+        cell.type === &#39;collapse&#39; ||
+        cell.type === &#39;flame&#39; ||
+        cell.state === &#39;hole&#39; ||
+        cell.collapseIn !== null ||
+        cell.integrity &lt; 0.08)
+    ) {
+      riskCells.push(cell);
+    }
+  }
+
+  const old =
+    memory !== null &amp;&amp; typeof memory === &#39;object&#39; &amp;&amp; !Array.isArray(memory) &amp;&amp; memory.v === 1
+      ? memory
+      : null;
+
+  let side;
+  if (old &amp;&amp; (old.side === 1 || old.side === -1)) {
+    side = old.side;
+  } else {
+    const cross = me.x * foe.y - me.y * foe.x;
+    if (Math.abs(cross) &gt; 1e-6) side = cross &gt; 0 ? 1 : -1;
+    else if (Math.abs(me.x - foe.x) &gt; 1e-6) side = me.x &lt; foe.x ? 1 : -1;
+    else side = me.y &lt;= foe.y ? 1 : -1;
+  }
+
+  const supportX = Math.floor(me.x);
+  const supportY = Math.floor(me.y);
+  const supportSince =
+    old &amp;&amp; old.supportX === supportX &amp;&amp; old.supportY === supportY &amp;&amp; typeof old.supportSince === &#39;number&#39;
+      ? old.supportSince
+      : s.tick;
+
+  let handledContact = old &amp;&amp; typeof old.handledContact === &#39;number&#39; ? old.handledContact : -1;
+  let disengageUntil = old &amp;&amp; typeof old.disengageUntil === &#39;number&#39; ? old.disengageUntil : -1;
+  const contact = s.lastContact;
+  const contactActive = contact !== null &amp;&amp; s.tick - contact.tick &lt;= 1;
+  const newContactEpisode = contactActive &amp;&amp; !(old &amp;&amp; old.contactActive === true);
+  if (newContactEpisode) {
+    handledContact = contact.tick;
+    if (
+      foe.status === &#39;active&#39; &amp;&amp;
+      ((contact.selfWedge &amp;&amp; contact.opponentWedge) ||
+        (contact.selfWedge &amp;&amp; contact.closingSpeed &lt; 2.85))
+    ) {
+      side = -side;
+      disengageUntil = s.tick + 42;
+    }
+  }
+
+  let pushX = 0;
+  let pushY = 0;
+  if (
+    foe.status === &#39;flipped&#39; &amp;&amp;
+    old &amp;&amp;
+    old.foeFlipped === true &amp;&amp;
+    ((Math.abs(old.pushX) === 1 &amp;&amp; old.pushY === 0) ||
+      (Math.abs(old.pushY) === 1 &amp;&amp; old.pushX === 0))
+  ) {
+    pushX = old.pushX;
+    pushY = old.pushY;
+  }
+
+  const nextMemory = {
+    v: 1,
+    side,
+    handledContact,
+    disengageUntil,
+    contactActive,
+    supportX,
+    supportY,
+    supportSince,
+    foeFlipped: foe.status === &#39;flipped&#39;,
+    pushX,
+    pushY,
+  };
+
+  if (me.status === &#39;flipped&#39; || me.energy &lt;= 0) {
+    return { actions: { thrust: 0, turn: 0 }, memory: nextMemory };
+  }
+
+  const dxFoe = foe.x - me.x;
+  const dyFoe = foe.y - me.y;
+  const foeDistance = Math.max(1e-6, Math.sqrt(dxFoe * dxFoe + dyFoe * dyFoe));
+  const bearingToFoe = Math.atan2(dyFoe, dxFoe);
+  const bearingFoeToMe = Math.atan2(-dyFoe, -dxFoe);
+  const selfAimError = Math.abs(wrap(bearingToFoe - me.heading));
+  const foeAimError = Math.abs(wrap(bearingFoeToMe - foe.heading));
+  const foeToMeX = -dxFoe / foeDistance;
+  const foeToMeY = -dyFoe / foeDistance;
+  const incomingSpeed =
+    (foe.vx - me.vx) * foeToMeX + (foe.vy - me.vy) * foeToMeY;
+
+  let targetX = foe.x;
+  let targetY = foe.y;
+  let desiredSpeed = 2.0;
+  let allowReverse = false;
+  let avoidFoe = false;
+  let edgeMargin = 0.58;
+  let lookLimit = 2.6;
+  let mode = &#39;attack&#39;;
+
+  let urgentCell = null;
+  for (let i = 0; i &lt; cells.length; i += 1) {
+    const cell = cells[i];
+    if (cell.state === &#39;inactive&#39;) continue;
+    const inside =
+      Math.abs(me.x - cell.x) &lt;= cell.size * 0.5 + 0.01 &amp;&amp;
+      Math.abs(me.y - cell.y) &lt;= cell.size * 0.5 + 0.01;
+    if (!inside) continue;
+    const collapseUrgent = cell.collapseIn !== null &amp;&amp; cell.collapseIn &lt; 1.45;
+    const fireUrgent =
+      cell.type === &#39;flame&#39; &amp;&amp; (cell.state === &#39;warning&#39; || cell.state === &#39;flaming&#39;);
+    if (cell.type === &#39;collapse&#39; || collapseUrgent || fireUrgent || cell.integrity &lt; 0.055) {
+      urgentCell = cell;
+      break;
+    }
+  }
+
+  const outwardX = me.x &gt;= 0 ? me.vx : -me.vx;
+  const outwardY = me.y &gt;= 0 ? me.vy : -me.vy;
+  const marginX = 0.62 + 0.05 * Math.max(0, outwardX) * Math.max(0, outwardX);
+  const marginY = 0.62 + 0.05 * Math.max(0, outwardY) * Math.max(0, outwardY);
+  const edgeEmergency =
+    half - Math.abs(me.x) &lt; marginX ||
+    half - Math.abs(me.y) &lt; marginY ||
+    Math.abs(me.x + me.vx * 0.45) &gt; half - 0.48 ||
+    Math.abs(me.y + me.vy * 0.45) &gt; half - 0.48;
+
+  if (urgentCell) {
+    let escapeX = me.x - urgentCell.x;
+    let escapeY = me.y - urgentCell.y;
+    if (Math.abs(escapeX) + Math.abs(escapeY) &lt; 0.08) {
+      escapeX = -urgentCell.x;
+      escapeY = -urgentCell.y;
+      if (Math.abs(escapeX) + Math.abs(escapeY) &lt; 0.08) {
+        escapeX = side;
+        escapeY = 0;
+      }
+    }
+    if (Math.abs(escapeX) &gt;= Math.abs(escapeY)) escapeY = 0;
+    else escapeX = 0;
+    const length = Math.max(1e-6, Math.sqrt(escapeX * escapeX + escapeY * escapeY));
+    targetX = me.x + (escapeX / length) * 2.0;
+    targetY = me.y + (escapeY / length) * 2.0;
+    desiredSpeed = 3.8;
+    allowReverse = true;
+    mode = &#39;cell-escape&#39;;
+  } else if (edgeEmergency) {
+    targetX = clamp(-me.x * 0.35, -1.2, 1.2);
+    targetY = clamp(-me.y * 0.35, -1.2, 1.2);
+    desiredSpeed = 3.8;
+    allowReverse = true;
+    mode = &#39;edge-escape&#39;;
+  } else {
+    const directThreat =
+      foe.status === &#39;active&#39; &amp;&amp;
+      me.status !== &#39;recovering&#39; &amp;&amp;
+      foeAimError &lt; 0.7 &amp;&amp;
+      foeDistance &lt; 2.8 &amp;&amp;
+      (incomingSpeed &gt; 0.7 || foeDistance &lt; 1.3);
+
+    let charger = null;
+    let chargerDistance = 1e9;
+    let chargerScore = 1e9;
+    for (let i = 0; i &lt; cells.length; i += 1) {
+      const cell = cells[i];
+      if (cell.type !== &#39;recharge&#39; || cell.state === &#39;inactive&#39;) continue;
+      if (cell.collapseIn !== null &amp;&amp; cell.collapseIn &lt; 2.2) continue;
+      const d = Math.sqrt(distanceSquared(me.x, me.y, cell.x, cell.y));
+      const eta = d / 2.0;
+      const available =
+        cell.state === &#39;ready&#39; ||
+        (cell.state === &#39;cooldown&#39; &amp;&amp;
+          cell.timeUntilChange !== null &amp;&amp;
+          cell.timeUntilChange &lt;= eta + 0.65);
+      if (!available) continue;
+      const boundaryCost =
+        Math.max(0, Math.abs(cell.x) - (half - 0.7)) * 20 +
+        Math.max(0, Math.abs(cell.y) - (half - 0.7)) * 20;
+      const score = d + boundaryCost;
+      if (score &lt; chargerScore) {
+        charger = cell;
+        chargerDistance = d;
+        chargerScore = score;
+      }
+    }
+
+    const chargeThreshold = me.flipsTaken &gt; 0 ? 195 : 165;
+    const shouldCharge =
+      charger !== null &amp;&amp;
+      (me.energy &lt; chargeThreshold || (me.energy &lt; 215 &amp;&amp; chargerDistance &lt; 1.25));
+
+    if (s.tick &lt; disengageUntil &amp;&amp; foe.status === &#39;active&#39;) {
+      const tangentX = -dyFoe / foeDistance;
+      const tangentY = dxFoe / foeDistance;
+      targetX = foe.x + tangentX * side * 0.38;
+      targetY = foe.y + tangentY * side * 0.38;
+      desiredSpeed = 3.0;
+      mode = &#39;wedge-slip&#39;;
+    } else if (directThreat) {
+      const lead = clamp(foeDistance / 12, 0.05, 0.18);
+      const tangentX = -dyFoe / foeDistance;
+      const tangentY = dxFoe / foeDistance;
+      const offset = selfAimError &lt; 0.5 ? 0.24 * side : 0;
+      targetX = foe.x + foe.vx * lead + tangentX * offset;
+      targetY = foe.y + foe.vy * lead + tangentY * offset;
+      desiredSpeed = selfAimError &lt; 0.55 ? 2.4 : 0.9;
+      mode = &#39;wedge-defense&#39;;
+    } else if (foe.status === &#39;flipped&#39; &amp;&amp; (me.energy &gt; 22 || !shouldCharge)) {
+      if (pushX === 0 &amp;&amp; pushY === 0) {
+        const right = half - foe.x;
+        const left = half + foe.x;
+        const top = half - foe.y;
+        const bottom = half + foe.y;
+        let best = right;
+        pushX = 1;
+        pushY = 0;
+        if (left &lt; best) {
+          best = left;
+          pushX = -1;
+          pushY = 0;
+        }
+        if (top &lt; best) {
+          best = top;
+          pushX = 0;
+          pushY = 1;
+        }
+        if (bottom &lt; best) {
+          pushX = 0;
+          pushY = -1;
+        }
+        nextMemory.pushX = pushX;
+        nextMemory.pushY = pushY;
+      }
+
+      const relativeX = me.x - foe.x;
+      const relativeY = me.y - foe.y;
+      const along = relativeX * pushX + relativeY * pushY;
+      const lateral = Math.abs(relativeX * -pushY + relativeY * pushX);
+      const behind = along &lt; -0.28 &amp;&amp; lateral &lt; 0.72;
+      if (behind &amp;&amp; foeDistance &lt; 1.9) {
+        targetX = foe.x + pushX * 0.25;
+        targetY = foe.y + pushY * 0.25;
+        desiredSpeed = me.energy &gt; 45 ? 3.4 : 2.4;
+        edgeMargin = 0.14;
+        lookLimit = Math.max(0.55, foeDistance - 0.08);
+        mode = &#39;push&#39;;
+      } else {
+        targetX = foe.x - pushX * 1.05;
+        targetY = foe.y - pushY * 1.05;
+        desiredSpeed = 2.4;
+        avoidFoe = true;
+        mode = &#39;push-stage&#39;;
+      }
+    } else if (shouldCharge) {
+      const inside =
+        Math.abs(me.x - charger.x) &lt;= charger.size * 0.5 &amp;&amp;
+        Math.abs(me.y - charger.y) &lt;= charger.size * 0.5;
+      if (inside &amp;&amp; charger.state === &#39;ready&#39;) {
+        let awayX = me.x - charger.x;
+        let awayY = me.y - charger.y;
+        if (Math.abs(awayX) + Math.abs(awayY) &lt; 0.08) {
+          awayX = -charger.x;
+          awayY = -charger.y;
+          if (Math.abs(awayX) + Math.abs(awayY) &lt; 0.08) awayX = side;
+        }
+        const length = Math.max(1e-6, Math.sqrt(awayX * awayX + awayY * awayY));
+        targetX = me.x + (awayX / length) * 1.15;
+        targetY = me.y + (awayY / length) * 1.15;
+        desiredSpeed = 1.8;
+        mode = &#39;charger-exit&#39;;
+      } else {
+        targetX = charger.x;
+        targetY = charger.y;
+        desiredSpeed = chargerDistance &lt; 0.8 ? 1.5 : 2.25;
+        mode = &#39;recharge&#39;;
+      }
+    } else {
+      const ahead =
+        me.flipsTaken &lt; foe.flipsTaken ||
+        (me.flipsTaken === foe.flipsTaken &amp;&amp; me.energy &gt; foe.energy + 8);
+      if (s.time &gt; 105 &amp;&amp; ahead) {
+        const phase = side * s.time * 0.34;
+        targetX = Math.cos(phase) * 1.05;
+        targetY = Math.sin(phase) * 1.05;
+        desiredSpeed = 1.25;
+        avoidFoe = true;
+        mode = &#39;late-defense&#39;;
+      } else {
+        const lead = clamp((foeDistance - 0.75) / 4.2, 0.08, 0.42);
+        const predictedX = clamp(foe.x + foe.vx * lead, -half + 0.35, half - 0.35);
+        const predictedY = clamp(foe.y + foe.vy * lead, -half + 0.35, half - 0.35);
+        const exposed = foeAimError &gt; 1.18;
+        const recoveringSoon = foe.status === &#39;recovering&#39; &amp;&amp; foe.statusTimer &lt; 0.42;
+
+        if ((foe.status === &#39;active&#39; || recoveringSoon) &amp;&amp; exposed &amp;&amp; foeDistance &lt; 4.2) {
+          targetX = predictedX;
+          targetY = predictedY;
+          const aim = Math.abs(wrap(Math.atan2(targetY - me.y, targetX - me.x) - me.heading));
+          desiredSpeed = aim &lt; 0.42 ? (me.energy &gt; 60 ? 4.5 : 3.0) : 1.7;
+          lookLimit = Math.max(0.7, foeDistance + 0.25);
+          mode = &#39;charge&#39;;
+        } else {
+          const forwardX = Math.cos(foe.heading);
+          const forwardY = Math.sin(foe.heading);
+          const leftX = -forwardY;
+          const leftY = forwardX;
+          const sideOffset = 1.55;
+          const rearOffset = 0.35;
+          const preferredX = predictedX - forwardX * rearOffset + leftX * side * sideOffset;
+          const preferredY = predictedY - forwardY * rearOffset + leftY * side * sideOffset;
+          const alternateX = predictedX - forwardX * rearOffset - leftX * side * sideOffset;
+          const alternateY = predictedY - forwardY * rearOffset - leftY * side * sideOffset;
+
+          function stageScore(x, y, preferred) {
+            const d = Math.sqrt(distanceSquared(me.x, me.y, x, y));
+            const boundary =
+              Math.max(0, Math.abs(x) - (half - 0.62)) * 35 +
+              Math.max(0, Math.abs(y) - (half - 0.62)) * 35;
+            return d + boundary - (preferred ? 0.18 : 0);
+          }
+
+          const preferredScore = stageScore(preferredX, preferredY, true);
+          const alternateScore = stageScore(alternateX, alternateY, false);
+          if (alternateScore + 0.35 &lt; preferredScore) {
+            side = -side;
+            nextMemory.side = side;
+            targetX = alternateX;
+            targetY = alternateY;
+          } else {
+            targetX = preferredX;
+            targetY = preferredY;
+          }
+
+          if (distanceSquared(me.x, me.y, targetX, targetY) &lt; 0.42 * 0.42 &amp;&amp; recoveringSoon) {
+            targetX = predictedX;
+            targetY = predictedY;
+            desiredSpeed = me.energy &gt; 60 ? 4.3 : 2.8;
+            mode = &#39;charge&#39;;
+          } else {
+            desiredSpeed = foe.status === &#39;recovering&#39; ? 1.8 : 2.2;
+            avoidFoe = true;
+            mode = &#39;flank&#39;;
+          }
+        }
+      }
+    }
+
+    if (
+      s.tick - supportSince &gt; 240 &amp;&amp;
+      mode !== &#39;push&#39; &amp;&amp;
+      mode !== &#39;charge&#39; &amp;&amp;
+      mode !== &#39;wedge-defense&#39;
+    ) {
+      const centerX = supportX + 0.5;
+      const centerY = supportY + 0.5;
+      let leaveX = me.x - centerX;
+      let leaveY = me.y - centerY;
+      if (Math.abs(leaveX) + Math.abs(leaveY) &lt; 0.1) {
+        leaveX = -centerX;
+        leaveY = -centerY;
+        if (Math.abs(leaveX) + Math.abs(leaveY) &lt; 0.1) leaveX = side;
+      }
+      if (Math.abs(leaveX) &gt;= Math.abs(leaveY)) leaveY = 0;
+      else leaveX = 0;
+      const length = Math.max(1e-6, Math.sqrt(leaveX * leaveX + leaveY * leaveY));
+      targetX = me.x + (leaveX / length) * 1.25;
+      targetY = me.y + (leaveY / length) * 1.25;
+      desiredSpeed = Math.max(desiredSpeed, 1.55);
+      allowReverse = true;
+      avoidFoe = false;
+      mode = &#39;floor-move&#39;;
+    }
+  }
+
+  const targetDx = targetX - me.x;
+  const targetDy = targetY - me.y;
+  const targetDistance = Math.max(1e-6, Math.sqrt(targetDx * targetDx + targetDy * targetDy));
+  const desiredBearing = Math.atan2(targetDy, targetDx);
+  const speed = Math.sqrt(me.vx * me.vx + me.vy * me.vy);
+  let look = clamp(0.9 + speed * 0.42 + Math.abs(desiredSpeed) * 0.22, 0.8, 2.8);
+  look = Math.min(look, lookLimit);
+  if (mode !== &#39;charge&#39; &amp;&amp; mode !== &#39;push&#39;) look = Math.min(look, Math.max(0.5, targetDistance));
+  const horizon = clamp(look / Math.max(1.0, speed + 1.0), 0.25, 1.35);
+
+  const offsets = [
+    0,
+    side * 0.52,
+    -side * 0.52,
+    side * 1.08,
+    -side * 1.08,
+  ];
+  let moveBearing = desiredBearing;
+  let bestScore = -1e30;
+  for (let i = 0; i &lt; offsets.length; i += 1) {
+    const angle = desiredBearing + offsets[i];
+    const dirX = Math.cos(angle);
+    const dirY = Math.sin(angle);
+    const endX = me.x + me.vx * 0.22 + dirX * look;
+    const endY = me.y + me.vy * 0.22 + dirY * look;
+    let score = Math.cos(offsets[i]) * 7.0;
+    score -= Math.abs(wrap(angle - me.heading)) * 0.32;
+    score -= routePenalty(me.x, me.y, endX, endY, horizon);
+
+    const overX = Math.max(0, Math.abs(endX) - (half - edgeMargin));
+    const overY = Math.max(0, Math.abs(endY) - (half - edgeMargin));
+    score -= (overX + overY) * 8000;
+    const edgeClearance = half - Math.max(Math.abs(endX), Math.abs(endY));
+    if (edgeClearance &lt; 1.1) score -= (1.1 - edgeClearance) * 18;
+
+    if (avoidFoe) {
+      const foePathDistance = segmentPointDistanceSquared(
+        me.x,
+        me.y,
+        endX,
+        endY,
+        foe.x,
+        foe.y,
+      );
+      if (foePathDistance &lt; 0.78 * 0.78) score -= 260;
+      else if (foePathDistance &lt; 1.15 * 1.15) score -= 14;
+    }
+
+    score -= i * 0.0001;
+    if (score &gt; bestScore) {
+      bestScore = score;
+      moveBearing = angle;
+    }
+  }
+
+  let driveSign = 1;
+  let faceBearing = moveBearing;
+  if (allowReverse &amp;&amp; Math.abs(wrap(moveBearing - me.heading)) &gt; PI * 0.5) {
+    driveSign = -1;
+    faceBearing = wrap(moveBearing + PI);
+  }
+
+  const headingError = wrap(faceBearing - me.heading);
+  let turn = clamp(2.6 * headingError - 0.55 * me.omega, -1, 1);
+  const alignment = Math.max(0.08, Math.cos(headingError));
+  let requestedSpeed = desiredSpeed * alignment * driveSign;
+
+  if (mode !== &#39;charge&#39; &amp;&amp; mode !== &#39;push&#39; &amp;&amp; targetDistance &lt; 0.85) {
+    requestedSpeed *= clamp(targetDistance / 0.85, 0.18, 1);
+  }
+
+  const forwardSpeed = me.vx * Math.cos(me.heading) + me.vy * Math.sin(me.heading);
+  let thrust = clamp((1.6 * forwardSpeed + 3.0 * (requestedSpeed - forwardSpeed)) / 8, -1, 1);
+
+  if (me.energy &lt; 70 &amp;&amp; mode !== &#39;cell-escape&#39; &amp;&amp; mode !== &#39;edge-escape&#39; &amp;&amp; mode !== &#39;push&#39;) {
+    thrust = clamp(thrust, -0.55, 0.55);
+    turn = clamp(turn, -0.75, 0.75);
+  }
+  if (me.energy &lt; 35 &amp;&amp; mode !== &#39;cell-escape&#39; &amp;&amp; mode !== &#39;edge-escape&#39;) {
+    thrust = clamp(thrust, -0.38, 0.38);
+    turn = clamp(turn, -0.58, 0.58);
+  }
+
+  return {
+    actions: {
+      thrust: Number.isFinite(thrust) ? clamp(thrust, -1, 1) : 0,
+      turn: Number.isFinite(turn) ? clamp(turn, -1, 1) : 0,
+    },
+    memory: nextMemory,
+  };
+}
+</code></pre></div></section>
+  <p class="tournament-note">Load this controller in the <a class="text-link" href="../../">arena</a>, or read the rules it plays under in the <a class="text-link" href="../../rules/">spec</a>.</p></main>
+<footer class="footer"><span><a href="https://github.com/nigrosimone/llms-robot-arena" title="View llms-robot-arena on GitHub">llms-robot-arena</a></span><nav class="footer-links" aria-label="Reference pages"><a href="../../bots/">Controllers</a></nav><span>Code makes the difference.</span><span>ENGINE 0.2.2-r2</span></footer>
+
+</body>
+</html>

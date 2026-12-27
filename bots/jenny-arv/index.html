@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101317">
+  <title>Jenny ARV controller - llms-robot-arena</title>
+  <meta name="description" content="Jenny ARV: source, play style, source metrics and results over 0 deterministic duels. Meta · Muse.">
+  <link rel="canonical" href="https://llms-robot-arena.sndesign.it/bots/jenny-arv/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="llms-robot-arena">
+  <meta property="og:title" content="Jenny ARV controller - llms-robot-arena">
+  <meta property="og:description" content="Jenny ARV: source, play style, source metrics and results over 0 deterministic duels. Meta · Muse.">
+  <meta property="og:url" content="https://llms-robot-arena.sndesign.it/bots/jenny-arv/">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='8' fill='%23c3f66b'/%3E%3Cpath d='M10 28V12h13l6 6-6 4 7 6h-8l-6-6v6z' fill='%23101317'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../styles-LTRLGKBO.css">
+  <link rel="stylesheet" href="../../styles-LTRLGKBO.css">
+  <script type="application/ld+json">[{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"Jenny ARV robot controller","description":"Autonomous robot controller for llms-robot-arena. Meta · Muse.","url":"https://llms-robot-arena.sndesign.it/bots/jenny-arv/","codeRepository":"https://github.com/nigrosimone/llms-robot-arena","programmingLanguage":"JavaScript","codeSampleType":"full solution","isPartOf":{"@type":"WebSite","name":"llms-robot-arena","url":"https://llms-robot-arena.sndesign.it/"},"creator":{"@type":"Organization","name":"Meta"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Arena","item":"https://llms-robot-arena.sndesign.it/"},{"@type":"ListItem","position":2,"name":"Controllers","item":"https://llms-robot-arena.sndesign.it/bots/"},{"@type":"ListItem","position":3,"name":"Jenny ARV","item":"https://llms-robot-arena.sndesign.it/bots/jenny-arv/"}]}]</script>
+  <script data-goatcounter="https://llms-robot-arena.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<header class="header">
+ <a class="brand" href="../../" aria-label="llms-robot-arena, home"><span class="brand-mark" aria-hidden="true">R<span>↗</span></span><span>llms-<span class="brand-second">robot-arena</span></span></a>
+ <nav aria-label="Main navigation"><a class="nav-button" data-tab="arena" href="../../">Arena</a><a class="nav-button" data-tab="lab" href="../../lab/">Bot Lab</a><a class="nav-button" data-tab="tournament" href="../../tournament/">Tournament</a><a class="nav-button" data-tab="rules" href="../../rules/">Rules</a></nav>
+ <div class="header-end"><a class="github-link" href="https://github.com/nigrosimone/llms-robot-arena" title="Source on GitHub"><svg viewBox="0 0 16 16" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><span>GitHub</span></a><span class="version">SPEC 0.2.2 </span></div>
+</header>
+<main><div class="page-heading"><div><div class="eyebrow">CONTROLLER</div><h1>Jenny ARV<span>.</span></h1></div></div><p class="tournament-note">Meta · written with Muse · iterative. One file, one <code>tick</code> export, no imports.</p>
+  
+  
+  
+  <section class="tournament-matches"><div class="ranking-header"><h2>Source</h2><span class="tag">/home/hatch/workspace/llms-robot-arena/packages/bots/jenny-arv.js</span></div><div class="source-view"><pre><code>// Jenny ARV controller: flank-charge with hazard-aware steering.
+function clamp(v, lo, hi) { return v &lt; lo ? lo : v &gt; hi ? hi : v; }
+function wrap(a) { while (a &gt; Math.PI) a -= 2 * Math.PI; while (a &lt; -Math.PI) a += 2 * Math.PI; return a; }
+
+export function tick(s, m) {
+  const me = s.self, op = s.opponent, t = s.time;
+  const half = s.arena.halfExtent;
+  const mem = (m &amp;&amp; typeof m === &#39;object&#39;) ? m : {};
+  let side = mem.side === -1 ? -1 : 1;
+
+  // Predicted opponent position (short horizon).
+  const px = op.x + op.vx * 0.35, py = op.y + op.vy * 0.35;
+  const dx = px - me.x, dy = py - me.y;
+  const dist = Math.hypot(dx, dy) || 0.001;
+
+  // Choose flank side: prefer the side farther from the nearest edge/hole,
+  // keep it stable while close to avoid oscillation.
+  if (dist &gt; 2.2) {
+    const fx = Math.cos(op.heading), fy = Math.sin(op.heading);
+    const ax = px - fy * 1.4, ay = py + fx * 1.4;   // left staging
+    const bx = px + fy * 1.4, by = py - fx * 1.4;   // right staging
+    const score = (x, y) =&gt; Math.min(half - Math.abs(x), half - Math.abs(y));
+    side = score(ax, ay) &gt;= score(bx, by) ? 1 : -1;
+  }
+  const fx = Math.cos(op.heading), fy = Math.sin(op.heading);
+  // Attack direction: into opponent&#39;s flank.
+  const atkX = fy * side, atkY = -fx * side;
+  // Staging point out on the flank, then charge through the opponent.
+  const stageX = px + atkX * 1.55 - fx * 0.15;
+  const stageY = py + atkY * 1.55 - fy * 0.15;
+  const dStage = Math.hypot(stageX - me.x, stageY - me.y);
+  const aligned = Math.abs(wrap(Math.atan2(-atkY, -atkX) - me.heading)) &lt; 0.55;
+  let tx, ty, wantSpeed;
+  if (op.status === &#39;flipped&#39;) {
+    // Push the flipped opponent toward the nearest edge.
+    const ex = Math.abs(op.x) &gt; Math.abs(op.y) ? Math.sign(op.x || 1) : 0;
+    const ey = ex === 0 ? Math.sign(op.y || 1) : 0;
+    tx = op.x + ex * 2; ty = op.y + ey * 2; wantSpeed = 3.2;
+  } else if (dStage &gt; 0.55 &amp;&amp; dist &gt; 1.15) {
+    tx = stageX; ty = stageY; wantSpeed = 2.6;
+  } else {
+    // Charge through flank point.
+    tx = px - atkX * 1.2; ty = py - atkY * 1.2; wantSpeed = aligned ? 4.2 : 2.4;
+  }
+
+  // Low energy: detour to nearest ready recharge (if not already winning push).
+  if (me.energy &lt; 85 &amp;&amp; op.status !== &#39;flipped&#39;) {
+    let best = null, bd = 1e9;
+    for (const c of s.arena.cells) {
+      if (c.type === &#39;recharge&#39; &amp;&amp; c.state === &#39;ready&#39; &amp;&amp; c.collapseIn === null) {
+        const d = Math.hypot(c.x - me.x, c.y - me.y);
+        if (d &lt; bd) { bd = d; best = c; }
+      }
+    }
+    if (best &amp;&amp; bd &lt; 5) { tx = best.x; ty = best.y; wantSpeed = 2.8; }
+  }
+
+  // Desired velocity toward target.
+  let vx = tx - me.x, vy = ty - me.y;
+  const td = Math.hypot(vx, vy) || 0.001;
+  vx = vx / td * wantSpeed; vy = vy / td * wantSpeed;
+
+  // Hazard repulsion: holes, collapsing, flame warning/active, worn floor.
+  for (const c of s.arena.cells) {
+    let w = 0;
+    if (c.type === &#39;hole&#39; || c.state === &#39;hole&#39;) w = 6;
+    else if (c.collapseIn !== null &amp;&amp; c.collapseIn &lt; 2.6) w = 6;
+    else if (c.type === &#39;flame&#39; &amp;&amp; (c.state === &#39;flaming&#39; || (c.state === &#39;warning&#39; &amp;&amp; c.timeUntilChange &lt; 0.7))) w = 4;
+    else if (c.type === &#39;floor&#39; &amp;&amp; c.integrity &lt; 0.35) w = 1.5;
+    if (!w) continue;
+    const hx = me.x - c.x, hy = me.y - c.y;
+    const hd = Math.hypot(hx, hy);
+    const R = 1.35;
+    if (hd &lt; R &amp;&amp; hd &gt; 0.001) {
+      const f = w * (R - hd) / R;
+      vx += hx / hd * f; vy += hy / hd * f;
+    }
+  }
+  // Edge repulsion (stronger as arena shrinks / late game).
+  const margin = 1.15;
+  const exd = half - Math.abs(me.x), eyd = half - Math.abs(me.y);
+  if (exd &lt; margin) vx += -Math.sign(me.x || 1) * (margin - exd) * 5;
+  if (eyd &lt; margin) vy += -Math.sign(me.y || 1) * (margin - eyd) * 5;
+  // If opponent near edge and we are inside, don&#39;t follow them out.
+  if (Math.abs(me.x) &gt; half - 0.8 || Math.abs(me.y) &gt; half - 0.8) {
+    vx += -me.x * 0.9; vy += -me.y * 0.9;
+  }
+  // Keep moving to avoid floor wear when slow and not charging.
+  const speed = Math.hypot(me.vx, me.vy);
+  if (speed &lt; 0.35 &amp;&amp; dist &gt; 1.3) { vx += Math.cos(t * 0.7) * 0.8; vy += Math.sin(t * 0.7) * 0.8; }
+
+  // Convert desired velocity to heading + thrust (PD on velocity).
+  const dvx = vx - me.vx, dvy = vy - me.vy;
+  const desiredHeading = Math.atan2(dvy, dvx);
+  const err = wrap(desiredHeading - me.heading);
+  const turn = clamp(err * 2.2 - me.omega * 0.35, -1, 1);
+  const along = dvx * Math.cos(me.heading) + dvy * Math.sin(me.heading);
+  let thrust = clamp(along * 0.55, -1, 1);
+  if (Math.abs(err) &gt; 1.9) thrust = clamp(thrust, -0.7, 0.15); // turn first / reverse out
+  // Energy economy: cap cruise thrust, full only for aligned charge.
+  const charging = dist &lt; 2.0 &amp;&amp; Math.abs(err) &lt; 0.4 &amp;&amp; op.status !== &#39;flipped&#39;;
+  if (!charging) thrust = clamp(thrust, -0.75, 0.78);
+  if (me.energy &lt; 45 &amp;&amp; !charging) thrust = clamp(thrust, -0.5, 0.55);
+
+  return { actions: { thrust, turn }, memory: { side } };
+}
+</code></pre></div></section>
+  <p class="tournament-note">Load this controller in the <a class="text-link" href="../../">arena</a>, or read the rules it plays under in the <a class="text-link" href="../../rules/">spec</a>.</p></main>
+<footer class="footer"><span><a href="https://github.com/nigrosimone/llms-robot-arena" title="View llms-robot-arena on GitHub">llms-robot-arena</a></span><nav class="footer-links" aria-label="Reference pages"><a href="../../bots/">Controllers</a></nav><span>Code makes the difference.</span><span>ENGINE 0.2.2-r2</span></footer>
+
+</body>
+</html>
